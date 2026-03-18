@@ -3,8 +3,10 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
 import node_machine_id from "node-machine-id";
+import { assertUrlAllowed } from "@continuedev/fetch";
 
 import { isAuthenticatedConfig, loadAuthConfig } from "./auth/workos.js";
+import { env } from "./env.js";
 import { logger } from "./util/logger.js";
 
 export function getVersion(): string {
@@ -46,10 +48,9 @@ export async function getLatestVersion(
   latestVersionCache = (async () => {
     try {
       const id = getEventUserId();
-      const response = await fetch(
-        `https://api.continue.dev/cn/info?id=${encodeURIComponent(id)}`,
-        { signal },
-      );
+      const url = new URL(`/cn/info?id=${encodeURIComponent(id)}`, env.apiBase);
+      assertUrlAllowed(url, "version check");
+      const response = await fetch(url, { signal });
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -61,7 +62,7 @@ export async function getLatestVersion(
         return null;
       }
       logger?.debug(
-        "Warning: Could not fetch latest version from api.continue.dev",
+        "Warning: Could not fetch latest version from the internal control plane",
       );
       return null;
     }
@@ -78,7 +79,7 @@ getLatestVersion()
   })
   .catch((error) => {
     logger?.debug(
-      `Warning: Could not fetch latest version from api.continue.dev: ${error}`,
+      `Warning: Could not fetch latest version from the internal control plane: ${error}`,
     );
   });
 

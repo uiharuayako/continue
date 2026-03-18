@@ -34,7 +34,7 @@ export interface AutocompleteTemplate {
   completionOptions?: Partial<CompletionOptions>;
 }
 
-// https://huggingface.co/stabilityai/stable-code-3b
+// http://127.0.0.1:3000/docs/models/stabilityai/stable-code-3b
 const stableCodeFimTemplate: AutocompleteTemplate = {
   template: "<fim_prefix>{{{prefix}}}<fim_suffix>{{{suffix}}}<fim_middle>",
   completionOptions: {
@@ -279,7 +279,7 @@ const codeLlamaFimTemplate: AutocompleteTemplate = {
   completionOptions: { stop: ["<PRE>", "<SUF>", "<MID>", "<EOT>"] },
 };
 
-// https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base
+// http://127.0.0.1:3000/docs/models/deepseek-ai/deepseek-coder-1.3b-base
 const deepseekFimTemplate: AutocompleteTemplate = {
   template:
     "<｜fim▁begin｜>{{{prefix}}}<｜fim▁hole｜>{{{suffix}}}<｜fim▁end｜>",

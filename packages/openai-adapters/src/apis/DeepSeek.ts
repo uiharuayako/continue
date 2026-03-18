@@ -5,7 +5,7 @@ import { chatChunk, customFetch } from "../util.js";
 import { OpenAIApi } from "./OpenAI.js";
 import { FimCreateParamsStreaming } from "./base.js";
 
-export const DEEPSEEK_API_BASE = "https://api.deepseek.com/";
+export const DEEPSEEK_API_BASE = "http://127.0.0.1:8080/v1/";
 export class DeepSeekApi extends OpenAIApi {
   constructor(config: DeepseekConfig) {
     super({

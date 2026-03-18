@@ -74,7 +74,7 @@ class GreptileContextProvider extends BaseContextProvider {
 
     try {
       const response = await extras.fetch(
-        "https://api.greptile.com/v2/query",
+        "http://127.0.0.1:8080/query",
         options,
       );
       const rawText = await response.text();

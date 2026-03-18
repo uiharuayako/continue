@@ -15,7 +15,7 @@ class VertexAI extends BaseLLM {
   declare vertexProvider: "mistral" | "anthropic" | "gemini" | "unknown";
   declare anthropicInstance: Anthropic;
   declare geminiInstance: Gemini;
-  static AUTH_SCOPES = "https://www.googleapis.com/auth/cloud-platform";
+  static AUTH_SCOPES = "internal-cloud-platform";
 
   static defaultOptions: Partial<LLMOptions> | undefined = {
     maxEmbeddingBatchSize: 250,
@@ -35,17 +35,17 @@ class VertexAI extends BaseLLM {
 
   /*
       Vertex Supports 3 different URL formats 
-      1. Standard VertexAI: e.g. https://{location}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:streamGenerateContent
-      2. Tuned model:       e.g. https://{location}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/endpoints/{endpoint}:streamGenerateContent
-      3. Express mode:      e.g. https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:streamGenerateContent?key={API_KEY} // see https://cloud.google.com/vertex-ai/generative-ai/docs/start/express-mode/overview
+      1. Standard VertexAI: e.g. http://internal-gateway/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:streamGenerateContent
+      2. Tuned model:       e.g. http://internal-gateway/v1/projects/{project}/locations/{location}/endpoints/{endpoint}:streamGenerateContent
+      3. Express mode:      e.g. http://127.0.0.1:8080/v1/publishers/google/models/{model}:streamGenerateContent?key={API_KEY}
 
       Authentication can be done using the following
       2. Access token obtained using Google Auth client, passed to endpoint that includes full model path with project id and region
       1. API Key (express mode), region and projectId will be ignored
 
       In all cases we have defined apiBase to be up to everything including the location.
-      Standard api base: https://{location}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/
-      Express api base: https://aiplatform.googleapis.com/v1/
+      Standard api base: http://internal-gateway/v1/projects/{project}/locations/{location}/
+      Express api base: http://127.0.0.1:8080/v1/
       TODO endpoints is not currently supported (api base is same as standard but we don't have a way to add endpoint name yet
 
       Note that VertexAI uses the term "service endpoint" and "model", like:
@@ -56,7 +56,7 @@ class VertexAI extends BaseLLM {
       and CRITICALLY is only available to NEW users who had NOT used cloud services before.
       However it is pretty common as gemini becomes more popular.
       Only Gemini models are supported for now
-      https://cloud.google.com/vertex-ai/generative-ai/docs/start/express-mode/overview#models
+      Internal gateway model catalog
   */
   constructor(_options: LLMOptions) {
     if (_options.region !== "us-central1") {
@@ -95,12 +95,12 @@ class VertexAI extends BaseLLM {
           "Vertex in express mode (api key only) cannot be configured with region, projectId, keyFile, or keyJson",
         );
         // console.warn(
-        //   "Region, projectId, and key path/file are ignored when apiKey is set. See VertexAI Express Mode docs https://cloud.google.com/vertex-ai/generative-ai/docs/start/express-mode/overview",
+        //   "Region, projectId, and key path/file are ignored when apiKey is set in internal express mode.",
         // );
       }
       if (this.vertexProvider !== "gemini") {
         throw new Error(
-          "VertexAI: only gemini models are supported in express (apiKey) mode. See https://cloud.google.com/vertex-ai/generative-ai/docs/start/express-mode/overview#models",
+          "VertexAI: only gemini models are supported in express (apiKey) mode for the internal gateway.",
         );
       }
     } else {
@@ -169,9 +169,9 @@ class VertexAI extends BaseLLM {
     if (!this.apiBase) {
       if (apiKey) {
         // Express mode
-        this.apiBase = `https://aiplatform.googleapis.com/v1/`;
+        this.apiBase = `http://127.0.0.1:8080/v1/`;
       } else {
-        this.apiBase = `https://${region}-aiplatform.googleapis.com/v1/projects/${projectId}/locations/${region}/`;
+        this.apiBase = `http://127.0.0.1:8080/v1/`;
       }
     }
 

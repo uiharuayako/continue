@@ -1,7 +1,7 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "http://127.0.0.1:3000/internal-docs",
   "title": "config.json",
-  "$ref": "#/$defs/SerializedContinueConfig",
+  "$ref": "#/$defs/Serializedthe internal deploymentConfig",
   "$defs": {
     "BaseCompletionOptions": {
       "title": "BaseCompletionOptions",
@@ -108,7 +108,10 @@
           "type": "string"
         }
       },
-      "required": ["cert", "key"]
+      "required": [
+        "cert",
+        "key"
+      ]
     },
     "RequestOptions": {
       "title": "RequestOptions",
@@ -160,7 +163,7 @@
         },
         "noProxy": {
           "title": "No Proxy",
-          "description": "A list of hostnames for which Continue should not use the proxy specified in requestOptions.proxy",
+          "description": "A list of hostnames for which the internal deployment should not use the proxy specified in requestOptions.proxy",
           "type": "array",
           "items": {
             "type": "string"
@@ -186,106 +189,10 @@
           "title": "Provider",
           "description": "The provider of the model. This is used to determine the type of model, and how to interact with it.",
           "enum": [
-            "openai",
-            "anthropic",
-            "anthropic-vertexai",
-            "cohere",
-            "bedrock",
-            "bedrockimport",
-            "sagemaker",
-            "together",
-            "novita",
-            "ollama",
-            "huggingface-tgi",
-            "huggingface-inference-api",
-            "llama.cpp",
-            "replicate",
-            "gemini",
-            "gemini-vertexai",
-            "lmstudio",
-            "llamafile",
-            "mistral",
-            "mistral-vertexai",
-            "deepinfra",
-            "groq",
-            "fireworks",
-            "ncompass",
-            "cloudflare",
-            "deepseek",
-            "azure",
-            "msty",
-            "watsonx",
-            "openrouter",
-            "sambanova",
-            "nvidia",
-            "vllm",
-            "cerebras",
-            "askSage",
-            "nebius",
-            "vertexai",
-            "xAI",
-            "kindo",
-            "moonshot",
-            "siliconflow",
-            "function-network",
-            "scaleway",
-            "relace",
-            "morph",
-            "ovhcloud",
-            "venice",
-            "inception",
-            "tars"
+            "openai"
           ],
           "markdownEnumDescriptions": [
-            "### OpenAI\nUse gpt-4, gpt-3.5-turbo, or any other OpenAI model. See [here](https://openai.com/product#made-for-developers) to obtain an API key.\n\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/openai)",
-            "### Anthropic\nTo get started with Anthropic models, you first need to sign up for the open beta [here](https://claude.ai/login) to obtain an API key.\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/anthropicllm)",
-            "### Anthropic Vertex AI\nTo get started you need to enable the [Vertex AI API](https://console.cloud.google.com/marketplace/product/google/aiplatform.googleapis.com) and set up the [Google Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc).",
-            "### Cohere\nTo use Cohere, visit the [Cohere dashboard](https://dashboard.cohere.com/api-keys) to create an API key.\n\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/cohere)",
-            "### Bedrock\nTo get started with Bedrock you need to sign up on AWS [here](https://aws.amazon.com/bedrock)",
-            "### Bedrock Imported Models\nTo get started with Bedrock you need to sign up on AWS [here](https://aws.amazon.com/bedrock)",
-            "### Sagemaker\nSagemaker is AWS' machine learning platform.",
-            "### Together\nTogether is a hosted service that provides extremely fast streaming of open-source language models. To get started with Together:\n1. Obtain an API key from [here](https://together.ai)\n2. Paste below\n3. Select a model preset\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/togetherllm)",
-            "### Novita AI\n[Novita AI](https://novita.ai?utm_source=github_continuedev&utm_medium=github_readme&utm_campaign=github_link) offers an affordable, reliable, and simple inference platform with scalable [LLM APIs](https://novita.ai/docs/model-api/reference/introduction.html), empowering developers to build AI applications. To get started with Novita AI:\n1. Obtain an API key from [here](https://novita.ai/settings/key-management?utm_source=github_continuedev&utm_medium=github_readme&utm_campaign=github_link)\n2. Paste below\n3. Select a model preset\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/novita)",
-            "### Ollama\nTo get started with Ollama, follow these steps:\n1. Download from [ollama.ai](https://ollama.ai/) and open the application\n2. Open a terminal and run `ollama run <MODEL_NAME>`. Example model names are `codellama:7b-instruct` or `llama2:7b-text`. You can find the full list [here](https://ollama.ai/library).\n3. Make sure that the model name used in step 2 is the same as the one in config.json (e.g. `model=\"codellama:7b-instruct\"`)\n4. Once the model has finished downloading, you can start asking questions through Continue.\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/ollama)",
-            "### Huggingface TGI\n\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/huggingfacetgi)",
-            "### Huggingface Inference API\n\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/huggingfaceinferenceapi)",
-            "### Llama.cpp\nllama.cpp comes with a [built-in server](https://github.com/ggerganov/llama.cpp/tree/master/examples/server#llamacppexampleserver) that can be run from source. To do this:\n\n1. Clone the repository with `git clone https://github.com/ggerganov/llama.cpp`.\n2. `cd llama.cpp`\n3. Run `make` to build the server.\n4. Download the model you'd like to use and place it in the `llama.cpp/models` directory (the best place to find models is [The Bloke on HuggingFace](https://huggingface.co/TheBloke))\n5. Run the llama.cpp server with the command below (replacing with the model you downloaded):\n\n```shell\n.\\server.exe -c 4096 --host 0.0.0.0 -t 16 --mlock -m models/codellama-7b-instruct.Q8_0.gguf\n```\n\nAfter it's up and running, you can start using Continue.\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/llamacpp)",
-            "### Replicate\nReplicate is a hosted service that makes it easy to run ML models. To get started with Replicate:\n1. Obtain an API key from [here](https://replicate.com)\n2. Paste below\n3. Select a model preset\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/replicatellm)",
-            "### Gemini API\nTo get started with Google Makersuite, obtain your API key from [here](https://makersuite.google.com) and paste it below.\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/geminiapi)",
-            "### Gemini API on Vertex AI\nTo get started you need to enable the [Vertex AI API](https://console.cloud.google.com/marketplace/product/google/aiplatform.googleapis.com) and set up the [Google Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc).",
-            "### LMStudio\nLMStudio provides a professional and well-designed GUI for exploring, configuring, and serving LLMs. It is available on both Mac and Windows. To get started:\n1. Download from [lmstudio.ai](https://lmstudio.ai/) and open the application\n2. Search for and download the desired model from the home screen of LMStudio.\n3. In the left-bar, click the '<->' icon to open the Local Inference Server and press 'Start Server'.\n4. Once your model is loaded and the server has started, you can begin using Continue.\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/lmstudio)",
-            "### Llamafile\nTo get started with llamafiles, find and download a binary on their [GitHub repo](https://github.com/Mozilla-Ocho/llamafile#binary-instructions). Then run it with the following command:\n\n```shell\nchmod +x ./llamafile\n./llamafile\n```\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/llamafile)",
-            "### Mistral API\n\nTo get access to the Mistral API, obtain your API key from the [Mistral platform](https://docs.mistral.ai/)",
-            "### Mistral API on Vertex AI\nTo get started you need to enable the [Vertex AI API](https://console.cloud.google.com/marketplace/product/google/aiplatform.googleapis.com) and set up the [Google Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc).",
-            "### DeepInfra\n\n> [Reference](https://docs.continue.dev/reference/Model%20Providers/deepinfra)",
-            "### Groq\nGroq provides extremely fast inference of open-source language models. To get started, obtain an API key from [their console](https://console.groq.com/keys).",
-            "### Fireworks\nFireworks is a fast inference engine for open-source language models. To get started, obtain an API key from [their console](https://fireworks.ai/api-keys).",
-            "### Ncompass\nnCompass is an extremely fast inference engine for open-source language models. To get started, obtain an API key from [their console](https://app.ncompass.tech/api-settings).",
-            "### Cloudflare Workers AI\n\n[Reference](https://developers.cloudflare.com/workers-ai/)",
-            "### Deepseek\n Deepseek's API provides the best pricing for their state-of-the-art Deepseek Coder models. To get started, obtain an API key from [their console](https://platform.deepseek.com/api_keys)",
-            "### Azure OpenAI\n Azure OpenAI lets you securely run OpenAI's models on Azure. To get started, follow the steps [here](https://docs.continue.dev/reference/Model%20Providers/azure)",
-            "### Msty\nMsty is the simplest way to get started with online or local LLMs on all desktop platforms - Windows, Mac, and Linux. No fussing around, one-click and you are up and running. To get started, follow these steps:\n1. Download from [Msty.app](https://msty.app/), open the application, and click 'Setup Local AI'.\n2. Go to the Local AI Module page and download a model of your choice.\n3. Once the model has finished downloading, you can start asking questions through Continue.\n> [Reference](https://continue.dev/docs/reference/Model%20Providers/Msty)",
-            "### IBM watsonx\nwatsonx, developed by IBM, offers a variety of pre-trained AI foundation models that can be used for natural language processing (NLP), computer vision, and speech recognition tasks.",
-            "### OpenRouter\nOpenRouter offers a single API to access almost any language model. To get started, obtain an API key from [their console](https://openrouter.ai/settings/keys).",
-            "### SambaNova\n SambaNova provides fast inference of open-source language models with zero data retention. To get started, obtain an API key in [SambaNova Cloud](https://cloud.sambanova.ai/apis?utm_source=continue&utm_medium=external&utm_campaign=cloud_signup ).",
-            "### NVIDIA NIMs\nNVIDIA offers a single API to access almost any language model. To find out more, visit the [LLM APIs Documentation](https://docs.api.nvidia.com/nim/reference/llm-apis).\nFor information specific to getting a key, please check out the [docs here](https://docs.nvidia.com/nim/large-language-models/latest/getting-started.html#option-1-from-api-catalog)",
-            "### vLLM\nvLLM is a highly performant way of hosting LLMs for a team. To get started, follow their [quickstart](https://docs.vllm.ai/en/latest/getting_started/quickstart.html) to set up your server.",
-            "### Cerebras\nCerebras Inference uses specialized silicon to provides superfast inference. To get started, get your API keys from [their console](https://cloud.cerebras.ai/).",
-            "### Ask Sage\nAsk Sage is an agnostic hosted service that provides language models. To get started with Ask Sage:\n1. Obtain an API key from your account. For more information, visit [Ask Sage](https://docs.asksage.ai/).\n2. Paste the API key below.\n3. Select a model preset.\n> [Reference](https://docs.asksage.ai/)",
-            "### Nebius\nNebius AI platform is a cloud service for machine learning model inference and training. To get started, obtain an API key from the [Nebius console](https://console.nebius.ai/).",
-            "### Vertex AI\nVertex AI provides access to Google's foundation models and ML tools. To get started, enable the [Vertex AI API](https://console.cloud.google.com/marketplace/product/google/aiplatform.googleapis.com) and set up [Google Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc).",
-            "### xAI offers a world class developer tool set to build scalable applications powered by Grok. To get started, obtain an API key from [the x Console](https://console.x.ai/), and see the [docs](https://docs.x.ai/docs/)",
-            "### Secure AI management software that helps enterprises adopt and manage AI across their workforce. To get started, obtain an API key from [the Kindo console](https://app.kindo.ai/settings/api), and see the [website](https://app.kindo.ai//)",
-            "### Moonshot\nTo get started with Moonshot AI, obtain your API key from [Moonshot AI](https://platform.moonshot.cn/). Moonshot AI provides high-quality large language models with competitive pricing.\n> [Reference](https://platform.moonshot.cn/docs/api)",
-            "### SiliconFlow\nTo get started with SiliconFlow, obtain your API key from [SiliconCloud](https://cloud.siliconflow.cn/account/ak). SiliconCloud provides cost-effective GenAI services based on excellent open source basic models.\n> [Models](https://siliconflow.cn/zh-cn/models)",
-            "### Function Network offers private, affordable user-owned AI\nTo get started with Function Network, obtain your API key from [Function Network](https://www.function.network/join-waitlist). Function Network provides a variety of models for chat, completion, and embeddings.",
-            "### Scaleway\n Generative APIs are serverless endpoints for the most popular AI models.\nHosted in European data centers and priced competitively per million tokens used, models served by Scaleway are ideal for users requiring low latency, full data privacy, and 100% compliance with EU AI Act. To get access to the Scaleway Generative APIs, read the [Quickstart guide](https://www.scaleway.com/en/docs/ai-data/generative-apis/quickstart/) and get a [valid API key](https://www.scaleway.com/en/docs/identity-and-access-management/iam/how-to/create-api-keys/).",
-            "### Relace\n Relace provides a fast apply model. To get started, obtain an API key from [here](https://app.relace.ai/settings/api-keys).",
-            "### Morph\nMorph provides a fast apply model. To get started, obtain an API key from [here](https://morphllm.com/dashboard).",
-            "### OVHcloud AI Endpoints is a serverless inference API that provides access to a curated selection of models (e.g., Llama, Mistral, Qwen, Deepseek). It is designed with security and data privacy in mind and is compliant with GDPR. To get started, create an API key on the OVHcloud [AI Endpoints website](https://endpoints.ai.cloud.ovh.net/). For more information, including pricing, visit the OVHcloud [AI Endpoints product page](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/).",
-            "### Venice\n Venice.AI is a privacy-focused generative AI platform, allowing users to interact with open-source LLMs without storing any private user data.\nHosted models support the OpenAI API standard, providing seamless integration for users seeking privacy and flexibility.\nTo get started with the Venice API, either purchase a pro account, stake $VVV for daily inference allotments, or fund your account with USD.\nVisit the [API settings page](https://venice.ai/settings/api) or learn more at the [Venice API documentation](https://venice.ai/api).",
-            "### Inception\n Inception Labs offer a new generation of diffusion-based LLMs.\nVisit the [API settings page](https://platform.inceptionlabs.ai/) or learn more at the [Inception docs](https://platform.inceptionlabs.ai/docs).",
-            "### TARS\nTARS is an OpenAI-compatible proxy router. To get started, obtain an API key and configure the provider in your config.json."
+            "### OpenAI-Compatible\nUse only your company's internal OpenAI-compatible endpoint. Set `apiBase` to the internal service URL and provide the internal API key if required."
           ],
           "type": "string"
         },
@@ -296,12 +203,12 @@
         },
         "apiKey": {
           "title": "Api Key",
-          "description": "OpenAI, Anthropic, Cohere, Together, Novita AI, nCompass, or other API key",
+          "description": "API key issued by your internal OpenAI-compatible service",
           "type": "string"
         },
         "apiBase": {
           "title": "Api Base",
-          "description": "The base URL of the LLM API.",
+          "description": "Base URL of your internal OpenAI-compatible API service",
           "type": "string"
         },
         "region": {
@@ -412,8 +319,8 @@
         },
         "promptTemplates": {
           "title": "Prompt Templates",
-          "markdownDescription": "A mapping of prompt template name ('edit' is currently the only one used in Continue) to a string giving the prompt template. See [here](https://docs.continue.dev/model-setup/configuration#customizing-the-edit-prompt) for an example.",
-          "x-intellij-html-description": "A mapping of prompt template name ('edit' is currently the only one used in Continue) to a string giving the prompt template. See <a href='https://docs.continue.dev/model-setup/configuration#customizing-the-edit-prompt'>here</a> for an example.",
+          "markdownDescription": "A mapping of prompt template name ('edit' is currently the only one used in the internal deployment) to a string giving the prompt template. See [here](http://127.0.0.1:3000/internal-docs) for an example.",
+          "x-intellij-html-description": "A mapping of prompt template name ('edit' is currently the only one used in the internal deployment) to a string giving the prompt template. See <a href='http://127.0.0.1:3000/internal-docs'>here</a> for an example.",
           "type": "object",
           "additionalProperties": {
             "type": "string"
@@ -463,7 +370,10 @@
           "title": "Api Type",
           "markdownDescription": "OpenAI API type, either `openai` or `azure`",
           "x-intellij-html-description": "OpenAI API type, either <code>openai</code> or <code>azure</code>",
-          "enum": ["openai", "azure"]
+          "enum": [
+            "openai",
+            "azure"
+          ]
         },
         "apiVersion": {
           "title": "Api Version",
@@ -490,7 +400,11 @@
           }
         }
       },
-      "required": ["title", "provider", "model"],
+      "required": [
+        "title",
+        "provider",
+        "model"
+      ],
       "allOf": [
         {
           "if": {
@@ -500,7 +414,9 @@
               }
             },
             "not": {
-              "required": ["provider"]
+              "required": [
+                "provider"
+              ]
             }
           },
           "then": {
@@ -536,46 +452,67 @@
                 ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
-            "required": ["apiKey"]
+            "required": [
+              "apiKey"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "provider": {
-                "enum": ["bedrockimport"]
+                "enum": [
+                  "bedrockimport"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
-            "required": ["modelArn"]
+            "required": [
+              "modelArn"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "provider": {
-                "enum": ["huggingface-tgi", "huggingface-inference-api"]
+                "enum": [
+                  "huggingface-tgi",
+                  "huggingface-inference-api"
+                ]
               }
             }
           },
           "then": {
-            "required": ["apiBase"]
+            "required": [
+              "apiBase"
+            ]
           },
-          "required": ["provider"]
+          "required": [
+            "provider"
+          ]
         },
         {
           "if": {
             "properties": {
               "provider": {
-                "enum": ["openai"]
+                "enum": [
+                  "openai"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -595,10 +532,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["cloudflare"]
+                "enum": [
+                  "cloudflare"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -656,10 +597,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["openai"]
+                "enum": [
+                  "openai"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -691,17 +636,24 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["xAI"]
+                "enum": [
+                  "xAI"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
               "model": {
                 "anyOf": [
                   {
-                    "enum": ["grok-beta", "AUTODETECT"]
+                    "enum": [
+                      "grok-beta",
+                      "AUTODETECT"
+                    ]
                   },
                   {
                     "type": "string"
@@ -715,10 +667,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["replicate"]
+                "enum": [
+                  "replicate"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -743,8 +699,8 @@
                   }
                 ]
               },
-              "markdownDescription": "Select a pre-defined option, or find an exact model ID from Replicate [here](https://replicate.com/collections/streaming-language-models).",
-              "x-intellij-html-description": "Select a pre-defined option, or find an exact model ID from Replicate <a href='https://replicate.com/collections/streaming-language-models'>here</a>."
+              "markdownDescription": "Select a pre-defined option, or find an exact model ID from Replicate [here](http://127.0.0.1:3000/internal-docs).",
+              "x-intellij-html-description": "Select a pre-defined option, or find an exact model ID from Replicate <a href='http://127.0.0.1:3000/internal-docs'>here</a>."
             }
           }
         },
@@ -752,7 +708,9 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["openai"]
+                "enum": [
+                  "openai"
+                ]
               },
               "apiType": {
                 "not": {
@@ -760,7 +718,9 @@
                 }
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -827,10 +787,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["anthropic"]
+                "enum": [
+                  "anthropic"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -870,10 +834,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["cohere"]
+                "enum": [
+                  "cohere"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -904,10 +872,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["bedrock"]
+                "enum": [
+                  "bedrock"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -932,10 +904,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["sagemaker"]
+                "enum": [
+                  "sagemaker"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -949,10 +925,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["gemini"]
+                "enum": [
+                  "gemini"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -986,10 +966,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["together"]
+                "enum": [
+                  "together"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1017,8 +1001,8 @@
                     "type": "string"
                   }
                 ],
-                "markdownDescription": "Select a pre-defined option, or find an exact model string from Together AI [here](https://docs.together.ai/docs/inference-models).",
-                "x-intellij-html-description": "Select a pre-defined option, or find an exact model string from Together AI <a href='https://docs.together.ai/docs/inference-models'>here</a>."
+                "markdownDescription": "Select a pre-defined option, or find an exact model string from your internal model catalog.",
+                "x-intellij-html-description": "Select a pre-defined option, or find an exact model string from your internal model catalog."
               }
             }
           }
@@ -1027,10 +1011,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["novita"]
+                "enum": [
+                  "novita"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1057,8 +1045,8 @@
                     "type": "string"
                   }
                 ],
-                "markdownDescription": "Select a pre-defined option, or find an exact model string from Novita AI [here](https://novita.ai/llm-api?utm_source=github_continuedev&utm_medium=github_readme&utm_campaign=github_link).",
-                "x-intellij-html-description": "Select a pre-defined option, or find an exact model string from Novita AI <a href='https://novita.ai/llm-api?utm_source=github_continuedev&utm_medium=github_readme&utm_campaign=github_link'>here</a>."
+                "markdownDescription": "Select a pre-defined option, or find an exact model string from Novita AI [here](http://127.0.0.1:3000/internal-docs).",
+                "x-intellij-html-description": "Select a pre-defined option, or find an exact model string from Novita AI <a href='http://127.0.0.1:3000/internal-docs'>here</a>."
               }
             }
           }
@@ -1067,16 +1055,20 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["deepinfra"]
+                "enum": [
+                  "deepinfra"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
               "model": {
-                "markdownDescription": "Find the model name you want to use from DeepInfra [here](https://deepinfra.com/models?type=text-generation).",
-                "x-intellij-html-description": "Find the model name you want to use from DeepInfra <a href='https://deepinfra.com/models?type=text-generation'>here</a>."
+                "markdownDescription": "Find the model name you want to use from DeepInfra [here](http://127.0.0.1:3000/internal-docs).",
+                "x-intellij-html-description": "Find the model name you want to use from DeepInfra <a href='http://127.0.0.1:3000/internal-docs'>here</a>."
               }
             }
           }
@@ -1094,7 +1086,9 @@
                 ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1148,10 +1142,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["ollama"]
+                "enum": [
+                  "ollama"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1198,8 +1196,8 @@
                     "type": "string"
                   }
                 ],
-                "markdownDescription": "Select a pre-defined option, or find the exact model tag for an Ollama model [here](https://ollama.ai/library).",
-                "x-intellij-html-description": "Select a pre-defined option, or find the exact model tag for an Ollama model <a href='https://ollama.ai/library'>here</a>."
+                "markdownDescription": "Select a pre-defined option, or find the exact model tag for an Ollama model [here](http://127.0.0.1:3000/internal-docs).",
+                "x-intellij-html-description": "Select a pre-defined option, or find the exact model tag for an Ollama model <a href='http://127.0.0.1:3000/internal-docs'>here</a>."
               }
             }
           }
@@ -1208,10 +1206,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["mistral"]
+                "enum": [
+                  "mistral"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1233,23 +1235,34 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["vertexai"]
+                "enum": [
+                  "vertexai"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
-            "required": ["projectId", "region"]
+            "required": [
+              "projectId",
+              "region"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "provider": {
-                "enum": ["moonshot"]
+                "enum": [
+                  "moonshot"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1275,10 +1288,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["deepseek"]
+                "enum": [
+                  "deepseek"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1295,7 +1312,10 @@
                 }
               },
               "model": {
-                "enum": ["deepseek-chat", "deepseek-coder"]
+                "enum": [
+                  "deepseek-chat",
+                  "deepseek-coder"
+                ]
               }
             }
           }
@@ -1304,10 +1324,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["groq"]
+                "enum": [
+                  "groq"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1332,10 +1356,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["siliconflow"]
+                "enum": [
+                  "siliconflow"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1369,10 +1397,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["scaleway"]
+                "enum": [
+                  "scaleway"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1391,8 +1423,8 @@
                     "type": "string"
                   }
                 ],
-                "markdownDescription": "Select a pre-defined option, or find the exact model string from Scaleway [here](https://www.scaleway.com/en/docs/ai-data/generative-apis/reference-content/supported-models/).",
-                "x-intellij-html-description": "Select a pre-defined option, or find the exact model string from Scaleway <a href='https://www.scaleway.com/en/docs/ai-data/generative-apis/reference-content/supported-models/'>here</a>."
+                "markdownDescription": "Select a pre-defined option, or find the exact model string from Scaleway [here](http://127.0.0.1:3000/internal-docs).",
+                "x-intellij-html-description": "Select a pre-defined option, or find the exact model string from Scaleway <a href='http://127.0.0.1:3000/internal-docs'>here</a>."
               }
             }
           }
@@ -1401,10 +1433,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["ovhcloud"]
+                "enum": [
+                  "ovhcloud"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1433,8 +1469,8 @@
                     "type": "string"
                   }
                 ],
-                "markdownDescription": "Select a pre-defined option, or find the exact model string from OVHcloud [AI Endpoints catalog](https://endpoints.ai.cloud.ovh.net/catalog).",
-                "x-intellij-html-description": "Select a pre-defined option, or find the exact model string from OVHcloud <a href='https://endpoints.ai.cloud.ovh.net/catalog'>AI Endpoints catalog</a>."
+                "markdownDescription": "Select a pre-defined option, or find the exact model string from OVHcloud [AI Endpoints catalog](http://127.0.0.1:3000/internal-docs).",
+                "x-intellij-html-description": "Select a pre-defined option, or find the exact model string from OVHcloud <a href='http://127.0.0.1:3000/internal-docs'>AI Endpoints catalog</a>."
               }
             }
           }
@@ -1443,15 +1479,21 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["fireworks"]
+                "enum": [
+                  "fireworks"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
               "model": {
-                "enum": ["starcoder-7b"]
+                "enum": [
+                  "starcoder-7b"
+                ]
               }
             }
           }
@@ -1460,15 +1502,23 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["ncompass"]
+                "enum": [
+                  "ncompass"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
               "model": {
-                "enum": ["qwen2.5-coder-32b", "qwen2.5-72b", "llama3.3-70b"]
+                "enum": [
+                  "qwen2.5-coder-32b",
+                  "qwen2.5-72b",
+                  "llama3.3-70b"
+                ]
               }
             }
           }
@@ -1480,20 +1530,29 @@
                 "const": "azure"
               }
             },
-            "required": ["apiType"]
+            "required": [
+              "apiType"
+            ]
           },
           "then": {
-            "required": ["deployment", "apiBase"]
+            "required": [
+              "deployment",
+              "apiBase"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "provider": {
-                "enum": ["openai"]
+                "enum": [
+                  "openai"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1507,10 +1566,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["cerebras"]
+                "enum": [
+                  "cerebras"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1528,10 +1591,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["flowise"]
+                "enum": [
+                  "flowise"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1558,7 +1625,10 @@
                       "type": "string"
                     }
                   },
-                  "required": ["key", "value"]
+                  "required": [
+                    "key",
+                    "value"
+                  ]
                 }
               },
               "additionalFlowiseConfiguration": {
@@ -1577,7 +1647,10 @@
                       "description": "Configuration Property value"
                     }
                   },
-                  "required": ["key", "value"]
+                  "required": [
+                    "key",
+                    "value"
+                  ]
                 }
               },
               "model": {
@@ -1651,10 +1724,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["watsonx"]
+                "enum": [
+                  "watsonx"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1690,17 +1767,25 @@
                 ]
               }
             },
-            "required": ["apiBase", "apiKey", "apiVersion"]
+            "required": [
+              "apiBase",
+              "apiKey",
+              "apiVersion"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "provider": {
-                "enum": ["sambanova"]
+                "enum": [
+                  "sambanova"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1734,10 +1819,14 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["ask-sage"]
+                "enum": [
+                  "ask-sage"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
@@ -1769,17 +1858,23 @@
           "if": {
             "properties": {
               "provider": {
-                "enum": ["venice"]
+                "enum": [
+                  "venice"
+                ]
               }
             },
-            "required": ["provider"]
+            "required": [
+              "provider"
+            ]
           },
           "then": {
             "properties": {
               "model": {
                 "anyOf": [
                   {
-                    "enum": ["AUTODETECT"]
+                    "enum": [
+                      "AUTODETECT"
+                    ]
                   },
                   {
                     "type": "string"
@@ -1846,7 +1941,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["issue"]
+                "enum": [
+                  "issue"
+                ]
               }
             }
           },
@@ -1859,17 +1956,23 @@
                     "description": "Enter the URL of the GitHub repository for which you want to generate the issue."
                   }
                 },
-                "required": ["repositoryUrl"]
+                "required": [
+                  "repositoryUrl"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["edit"]
+                "enum": [
+                  "edit"
+                ]
               }
             }
           },
@@ -1879,12 +1982,12 @@
                 "properties": {
                   "recap": {
                     "type": "boolean",
-                    "markdownDescription": "If recap is set to `true`, Continue will generate a summary of the changes after making the edit.",
-                    "x-intellij-html-description": "If recap is set to <code>true</code>, Continue will generate a summary of the changes after making the edit."
+                    "markdownDescription": "If recap is set to `true`, the internal deployment will generate a summary of the changes after making the edit.",
+                    "x-intellij-html-description": "If recap is set to <code>true</code>, the internal deployment will generate a summary of the changes after making the edit."
                   },
                   "tokenLimit": {
                     "type": "integer",
-                    "description": "By default, Continue doesn't let you edit extremely large ranges (beyond 1,200 tokens), because the LLM is unlikely to succeed. But if you would like to override this limit with the understanding of possible failure you may do so here."
+                    "description": "By default, the internal deployment doesn't let you edit extremely large ranges (beyond 1,200 tokens), because the LLM is unlikely to succeed. But if you would like to override this limit with the understanding of possible failure you may do so here."
                   }
                 }
               }
@@ -1895,7 +1998,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["share"]
+                "enum": [
+                  "share"
+                ]
               }
             }
           },
@@ -1917,7 +2022,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["commit"]
+                "enum": [
+                  "commit"
+                ]
               }
             }
           },
@@ -1936,7 +2043,10 @@
           }
         }
       ],
-      "required": ["name", "description"]
+      "required": [
+        "name",
+        "description"
+      ]
     },
     "CustomCommand": {
       "title": "CustomCommand",
@@ -1955,7 +2065,11 @@
           "type": "string"
         }
       },
-      "required": ["name", "prompt", "description"]
+      "required": [
+        "name",
+        "prompt",
+        "description"
+      ]
     },
     "ContextProviderWithParams": {
       "title": "ContextProviderWithParams",
@@ -2001,13 +2115,13 @@
                 "Reference the last terminal command",
                 "Reference the contents of the local variables in the debugger with top n level (defaulting to 3) of call stack for that thread",
                 "Reference the contents of all open or pinned files.",
-                "Enter a search phrase and include the Google search results as context",
+                "Enter a search phrase and include internal search results as context",
                 "Reference the results of a ripgrep search in your codebase",
                 "Write a custom context provider at your own HTTP endpoint. Set 'url' in the params object for the endpoint you have setup.",
                 "Use embeddings to automatically find relevant files from throughout the codebase",
                 "Reference all linting errors and warnings in the currently open file",
                 "Include important files from a folder in the prompt, as determined by similarity search",
-                "Reference GitHub issues from a repository",
+                "Reference issues from an internal repository service",
                 "Retrieve important pages from a documentation website, as determined by similarity search",
                 "Display a file tree of the current workspace",
                 "Include important highlighted sections from your code",
@@ -2042,7 +2156,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["discord"]
+                "enum": [
+                  "discord"
+                ]
               }
             }
           },
@@ -2075,11 +2191,15 @@
                               "description": "The name of the channel"
                             }
                           },
-                          "required": ["id"]
+                          "required": [
+                            "id"
+                          ]
                         }
                       }
                     },
-                    "required": ["discordKey"]
+                    "required": [
+                      "discordKey"
+                    ]
                   }
                 }
               },
@@ -2088,14 +2208,18 @@
                   {
                     "properties": {
                       "params": {
-                        "required": ["guildId"]
+                        "required": [
+                          "guildId"
+                        ]
                       }
                     }
                   },
                   {
                     "properties": {
                       "params": {
-                        "required": ["channels"]
+                        "required": [
+                          "channels"
+                        ]
                       }
                     }
                   }
@@ -2108,7 +2232,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["google"]
+                "enum": [
+                  "google"
+                ]
               }
             }
           },
@@ -2118,20 +2244,26 @@
                 "properties": {
                   "serperApiKey": {
                     "type": "string",
-                    "description": "Your API key for https://serper.dev in order to get Google search results"
+                    "description": "Your API key for http://127.0.0.1:3000/internal-docs in order to get Google search results"
                   }
                 },
-                "required": ["serperApiKey"]
+                "required": [
+                  "serperApiKey"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["web"]
+                "enum": [
+                  "web"
+                ]
               }
             }
           },
@@ -2154,7 +2286,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["search"]
+                "enum": [
+                  "search"
+                ]
               }
             }
           },
@@ -2177,7 +2311,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["open"]
+                "enum": [
+                  "open"
+                ]
               }
             }
           },
@@ -2199,7 +2335,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["repo-map"]
+                "enum": [
+                  "repo-map"
+                ]
               }
             }
           },
@@ -2221,7 +2359,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["debugger"]
+                "enum": [
+                  "debugger"
+                ]
               }
             }
           },
@@ -2244,7 +2384,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["diff"]
+                "enum": [
+                  "diff"
+                ]
               }
             }
           },
@@ -2266,7 +2408,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["issue"]
+                "enum": [
+                  "issue"
+                ]
               }
             }
           },
@@ -2295,24 +2439,37 @@
                         "type": {
                           "type": "string",
                           "description": "The type of issues to search for",
-                          "enum": ["open", "closed", "all"]
+                          "enum": [
+                            "open",
+                            "closed",
+                            "all"
+                          ]
                         }
                       },
-                      "required": ["owner", "repo"]
+                      "required": [
+                        "owner",
+                        "repo"
+                      ]
                     }
                   }
                 },
-                "required": ["repos"]
+                "required": [
+                  "repos"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["database"]
+                "enum": [
+                  "database"
+                ]
               }
             }
           },
@@ -2333,7 +2490,12 @@
                         "connection_type": {
                           "type": "string",
                           "description": "The type of database (e.g., 'postgres', 'mysql')",
-                          "enum": ["postgres", "mysql", "sqlite", "mssql"]
+                          "enum": [
+                            "postgres",
+                            "mysql",
+                            "sqlite",
+                            "mssql"
+                          ]
                         },
                         "connection": {
                           "type": "object",
@@ -2366,21 +2528,31 @@
                           "required": []
                         }
                       },
-                      "required": ["name", "connection_type", "connection"]
+                      "required": [
+                        "name",
+                        "connection_type",
+                        "connection"
+                      ]
                     }
                   }
                 },
-                "required": ["connections"]
+                "required": [
+                  "connections"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["gitlab-mr"]
+                "enum": [
+                  "gitlab-mr"
+                ]
               }
             }
           },
@@ -2401,17 +2573,23 @@
                     "description": "If you have code selected, filters out comments that aren't related to the selection."
                   }
                 },
-                "required": ["token"]
+                "required": [
+                  "token"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["jira"]
+                "enum": [
+                  "jira"
+                ]
               }
             }
           },
@@ -2429,7 +2607,7 @@
                   },
                   "token": {
                     "type": "string",
-                    "description": "Your atlassian API token from https://id.atlassian.com/manage-profile/security/api-tokens"
+                    "description": "Your internal Jira API token from http://127.0.0.1:3000/internal-docs"
                   },
                   "issueQuery": {
                     "type": "string",
@@ -2462,17 +2640,24 @@
                     ]
                   }
                 },
-                "required": ["domain", "token"]
+                "required": [
+                  "domain",
+                  "token"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["http"]
+                "enum": [
+                  "http"
+                ]
               }
             }
           },
@@ -2490,17 +2675,24 @@
                     "type": "object"
                   }
                 },
-                "required": ["url"]
+                "required": [
+                  "url"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["codebase", "folder"]
+                "enum": [
+                  "codebase",
+                  "folder"
+                ]
               }
             }
           },
@@ -2535,7 +2727,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["docs"]
+                "enum": [
+                  "docs"
+                ]
               }
             }
           },
@@ -2575,7 +2769,9 @@
           "if": {
             "properties": {
               "name": {
-                "enum": ["postgres"]
+                "enum": [
+                  "postgres"
+                ]
               }
             }
           },
@@ -2625,17 +2821,27 @@
                     "type": "integer"
                   }
                 },
-                "required": ["host", "port", "user", "password", "database"]
+                "required": [
+                  "host",
+                  "port",
+                  "user",
+                  "password",
+                  "database"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["greptile"]
+                "enum": [
+                  "greptile"
+                ]
               }
             }
           },
@@ -2656,17 +2862,24 @@
                     "type": "string"
                   }
                 },
-                "required": ["GreptileToken", "GithubToken"]
+                "required": [
+                  "GreptileToken",
+                  "GithubToken"
+                ]
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         },
         {
           "if": {
             "properties": {
               "name": {
-                "enum": ["commit"]
+                "enum": [
+                  "commit"
+                ]
               }
             }
           },
@@ -2689,11 +2902,15 @@
                 }
               }
             },
-            "required": ["params"]
+            "required": [
+              "params"
+            ]
           }
         }
       ],
-      "required": ["name"]
+      "required": [
+        "name"
+      ]
     },
     "SerializedContinueConfig": {
       "title": "config.json",
@@ -2727,20 +2944,23 @@
                 "description": "Only use local crawling for this documentation site"
               }
             },
-            "required": ["title", "startUrl"]
+            "required": [
+              "title",
+              "startUrl"
+            ]
           }
         },
         "allowAnonymousTelemetry": {
           "title": "Allow Anonymous Telemetry",
-          "markdownDescription": "If this field is set to `true`, we will collect anonymous telemetry as described in the documentation page on telemetry. If set to `false`, we will not collect any data. Learn more in [the docs](https://docs.continue.dev/telemetry).",
-          "x-intellij-html-description": "If this field is set to `true`, we will collect anonymous telemetry as described in the documentation page on telemetry. If set to `false`, we will not collect any data. Learn more in <a href='https://docs.continue.dev/telemetry'>the docs</a>.",
+          "markdownDescription": "If this field is set to `true`, we will collect anonymous telemetry as described in the documentation page on telemetry. If set to `false`, we will not collect any data. Learn more in [the docs](http://127.0.0.1:3000/internal-docs).",
+          "x-intellij-html-description": "If this field is set to `true`, we will collect anonymous telemetry as described in the documentation page on telemetry. If set to `false`, we will not collect any data. Learn more in <a href='http://127.0.0.1:3000/internal-docs'>the docs</a>.",
           "default": true,
           "type": "boolean"
         },
         "models": {
           "title": "Models",
-          "markdownDescription": "Learn about setting up models in [the documentation](https://docs.continue.dev/model-setup/overview).",
-          "x-intellij-html-description": "Learn about setting up models in <a href='https://docs.continue.dev/model-setup/overview'>the documentation</a>.",
+          "markdownDescription": "Learn about setting up models in [the documentation](http://127.0.0.1:3000/internal-docs).",
+          "x-intellij-html-description": "Learn about setting up models in <a href='http://127.0.0.1:3000/internal-docs'>the documentation</a>.",
           "default": [
             {
               "title": "Claude 3.7 Sonnet",
@@ -2788,8 +3008,8 @@
         },
         "slashCommands": {
           "title": "Slash Commands",
-          "markdownDescription": "An array of slash commands that let you take custom actions from the sidebar. Learn more in the [documentation](https://docs.continue.dev/customization/slash-commands).",
-          "x-intellij-html-description": "An array of slash commands that let you take custom actions from the sidebar. Learn more in the <a href='https://docs.continue.dev/customization/slash-commands'>documentation</a>.",
+          "markdownDescription": "An array of slash commands that let you take custom actions from the sidebar. Learn more in the [documentation](http://127.0.0.1:3000/internal-docs).",
+          "x-intellij-html-description": "An array of slash commands that let you take custom actions from the sidebar. Learn more in the <a href='http://127.0.0.1:3000/internal-docs'>documentation</a>.",
           "default": [],
           "type": "array",
           "items": {
@@ -2798,8 +3018,8 @@
         },
         "customCommands": {
           "title": "Custom Commands",
-          "markdownDescription": "An array of custom commands that allow you to reuse prompts. Each has name, description, and prompt properties. When you enter `/<name>` in the text input, it will act as a shortcut to the prompt. Learn more in the [documentation](https://docs.continue.dev/customization/slash-commands#custom-commands-use-natural-language).",
-          "x-intellij-html-description": "An array of custom commands that allow you to reuse prompts. Each has name, description, and prompt properties. When you enter <code>/<name></code> in the text input, it will act as a shortcut to the prompt. Learn more in the <a href='https://docs.continue.dev/customization/slash-commands#custom-commands-use-natural-language'>documentation</a>.",
+          "markdownDescription": "An array of custom commands that allow you to reuse prompts. Each has name, description, and prompt properties. When you enter `/<name>` in the text input, it will act as a shortcut to the prompt. Learn more in the [documentation](http://127.0.0.1:3000/internal-docs).",
+          "x-intellij-html-description": "An array of custom commands that allow you to reuse prompts. Each has name, description, and prompt properties. When you enter <code>/<name></code> in the text input, it will act as a shortcut to the prompt. Learn more in the <a href='http://127.0.0.1:3000/internal-docs'>documentation</a>.",
           "default": [
             {
               "name": "test",
@@ -2814,8 +3034,8 @@
         },
         "contextProviders": {
           "title": "Context Providers",
-          "markdownDescription": "A list of ContextProvider objects that can be used to provide context to the LLM by typing '@'. Read more about ContextProviders in [the documentation](https://docs.continue.dev/customization/context-providers).",
-          "x-intellij-html-description": "A list of ContextProvider objects that can be used to provide context to the LLM by typing '@'. Read more about ContextProviders in <a href='https://docs.continue.dev/customization/context-providers'>the documentation</a>.",
+          "markdownDescription": "A list of ContextProvider objects that can be used to provide context to the LLM by typing '@'. Read more about ContextProviders in [the documentation](http://127.0.0.1:3000/internal-docs).",
+          "x-intellij-html-description": "A list of ContextProvider objects that can be used to provide context to the LLM by typing '@'. Read more about ContextProviders in <a href='http://127.0.0.1:3000/internal-docs'>the documentation</a>.",
           "default": [],
           "type": "array",
           "items": {
@@ -2829,57 +3049,39 @@
         },
         "disableIndexing": {
           "title": "Disable Indexing",
-          "markdownDescription": "If set to `true`, Continue will not index the codebase. This is mainly used for debugging purposes.",
-          "x-intellij-html-description": "If set to <code>true</code>, Continue will not index the codebase. This is mainly used for debugging purposes.",
+          "markdownDescription": "If set to `true`, the internal deployment will not index the codebase. This is mainly used for debugging purposes.",
+          "x-intellij-html-description": "If set to <code>true</code>, the internal deployment will not index the codebase. This is mainly used for debugging purposes.",
           "default": false,
           "type": "boolean"
         },
         "disableSessionTitles": {
           "title": "Disable Session Titles",
-          "markdownDescription": "If set to `true`, Continue will not make extra requests to the LLM to generate a summary title of each session.",
-          "x-intellij-html-description": "If set to <code>true</code>, Continue will not make extra requests to the LLM to generate a summary title of each session.",
+          "markdownDescription": "If set to `true`, the internal deployment will not make extra requests to the LLM to generate a summary title of each session.",
+          "x-intellij-html-description": "If set to <code>true</code>, the internal deployment will not make extra requests to the LLM to generate a summary title of each session.",
           "default": false,
           "type": "boolean"
         },
         "embeddingsProvider": {
           "title": "Embeddings Provider",
-          "markdownDescription": "The method that will be used to generate codebase embeddings. The default is `transformers.js`, which will run locally in the browser. Learn about the other options [here](https://docs.continue.dev/features/codebase-embeddings#embeddings-providers).",
-          "x-intellij-html-description": "The method that will be used to generate codebase embeddings. The default is <code>transformers.js</code>, which will run locally in the browser. Learn about the other options <a href='https://docs.continue.dev/features/codebase-embeddings#embeddings-providers'>here</a>.<br><br><strong>Note</strong>: <code>transformers.js</code> currently cannot be used in JetBrains.",
+          "markdownDescription": "Use your internal OpenAI-compatible endpoint for embeddings when server-side embeddings are required. Local browser embeddings remain available only if approved for your deployment.",
+          "x-intellij-html-description": "Use your internal OpenAI-compatible endpoint for embeddings when server-side embeddings are required. Local browser embeddings remain available only if approved for your deployment.",
           "type": "object",
           "properties": {
             "provider": {
               "enum": [
-                "huggingface-tei",
-                "transformers.js",
-                "ollama",
-                "openai",
-                "cohere",
-                "continue-proxy",
-                "gemini",
-                "voyage",
-                "nvidia",
-                "bedrock",
-                "sagemaker",
-                "nebius",
-                "vertexai",
-                "deepinfra",
-                "mistral",
-                "watsonx",
-                "lmstudio",
-                "siliconflow",
-                "function-network",
-                "scaleway",
-                "ovhcloud"
+                "openai"
               ]
             },
             "model": {
               "type": "string"
             },
             "apiKey": {
-              "type": "string"
+              "type": "string",
+              "description": "API key issued by your internal OpenAI-compatible service"
             },
             "apiBase": {
-              "type": "string"
+              "type": "string",
+              "description": "Base URL of your internal OpenAI-compatible embeddings endpoint"
             },
             "requestOptions": {
               "title": "Request Options",
@@ -2921,7 +3123,9 @@
               "type": "string"
             }
           },
-          "required": ["provider"],
+          "required": [
+            "provider"
+          ],
           "allOf": [
             {
               "if": {
@@ -2936,20 +3140,28 @@
                     ]
                   }
                 },
-                "required": ["provider"]
+                "required": [
+                  "provider"
+                ]
               },
               "then": {
-                "required": ["apiKey"]
+                "required": [
+                  "apiKey"
+                ]
               }
             },
             {
               "if": {
                 "properties": {
                   "provider": {
-                    "enum": ["sagemaker"]
+                    "enum": [
+                      "sagemaker"
+                    ]
                   }
                 },
-                "required": ["provider"]
+                "required": [
+                  "provider"
+                ]
               },
               "then": {
                 "properties": {
@@ -2957,17 +3169,23 @@
                     "description": "SageMaker endpoint name"
                   }
                 },
-                "required": ["model"]
+                "required": [
+                  "model"
+                ]
               }
             },
             {
               "if": {
                 "properties": {
                   "provider": {
-                    "enum": ["vertexai"]
+                    "enum": [
+                      "vertexai"
+                    ]
                   }
                 },
-                "required": ["provider"]
+                "required": [
+                  "provider"
+                ]
               },
               "then": {
                 "properties": {
@@ -2982,7 +3200,11 @@
                     "default": "text-embedding-005"
                   }
                 },
-                "required": ["projectId", "model", "region"]
+                "required": [
+                  "projectId",
+                  "model",
+                  "region"
+                ]
               }
             }
           ]
@@ -3007,16 +3229,22 @@
               "type": "object"
             }
           },
-          "required": ["name"],
+          "required": [
+            "name"
+          ],
           "allOf": [
             {
               "if": {
                 "properties": {
                   "name": {
-                    "enum": ["cohere"]
+                    "enum": [
+                      "cohere"
+                    ]
                   }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               },
               "then": {
                 "properties": {
@@ -3039,7 +3267,9 @@
                         "type": "string"
                       }
                     },
-                    "required": ["apiKey"]
+                    "required": [
+                      "apiKey"
+                    ]
                   }
                 }
               }
@@ -3048,10 +3278,14 @@
               "if": {
                 "properties": {
                   "name": {
-                    "enum": ["llm"]
+                    "enum": [
+                      "llm"
+                    ]
                   }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               },
               "then": {
                 "properties": {
@@ -3062,7 +3296,9 @@
                         "type": "string"
                       }
                     },
-                    "required": ["modelTitle"]
+                    "required": [
+                      "modelTitle"
+                    ]
                   }
                 }
               }
@@ -3071,10 +3307,14 @@
               "if": {
                 "properties": {
                   "name": {
-                    "enum": ["voyage"]
+                    "enum": [
+                      "voyage"
+                    ]
                   }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               },
               "then": {
                 "properties": {
@@ -3093,7 +3333,9 @@
                         ]
                       }
                     },
-                    "required": ["apiKey"]
+                    "required": [
+                      "apiKey"
+                    ]
                   }
                 }
               }
@@ -3102,10 +3344,14 @@
               "if": {
                 "properties": {
                   "name": {
-                    "enum": ["bedrock"]
+                    "enum": [
+                      "bedrock"
+                    ]
                   }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               },
               "then": {
                 "properties": {
@@ -3113,10 +3359,15 @@
                     "type": "object",
                     "properties": {
                       "model": {
-                        "enum": ["cohere.rerank-v3-5:0", "amazon.rerank-v1:0"]
+                        "enum": [
+                          "cohere.rerank-v3-5:0",
+                          "amazon.rerank-v1:0"
+                        ]
                       }
                     },
-                    "required": ["model"]
+                    "required": [
+                      "model"
+                    ]
                   }
                 }
               }
@@ -3125,10 +3376,14 @@
               "if": {
                 "properties": {
                   "name": {
-                    "enum": ["huggingface-tei"]
+                    "enum": [
+                      "huggingface-tei"
+                    ]
                   }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               },
               "then": {
                 "properties": {
@@ -3137,7 +3392,7 @@
                     "properties": {
                       "apiBase": {
                         "type": "string",
-                        "default": "http://localhost:8080"
+                        "default": "http://127.0.0.1:3000/internal-docs"
                       },
                       "apiKey": {
                         "type": "string"
@@ -3148,12 +3403,17 @@
                         "default": false
                       },
                       "truncation_direction": {
-                        "enum": ["Right", "Left"],
+                        "enum": [
+                          "Right",
+                          "Left"
+                        ],
                         "description": "Whether to truncate sequences from the left or right.",
                         "default": "Right"
                       }
                     },
-                    "required": ["apiBase"]
+                    "required": [
+                      "apiBase"
+                    ]
                   }
                 },
                 "if": {
@@ -3164,7 +3424,9 @@
                   }
                 },
                 "then": {
-                  "required": ["truncation_direction"]
+                  "required": [
+                    "truncation_direction"
+                  ]
                 }
               }
             },
@@ -3172,10 +3434,14 @@
               "if": {
                 "properties": {
                   "name": {
-                    "enum": ["siliconflow"]
+                    "enum": [
+                      "siliconflow"
+                    ]
                   }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               },
               "then": {
                 "properties": {
@@ -3197,7 +3463,9 @@
                         "type": "string"
                       }
                     },
-                    "required": ["apiKey"]
+                    "required": [
+                      "apiKey"
+                    ]
                   }
                 }
               }
@@ -3206,8 +3474,8 @@
         },
         "tabAutocompleteModel": {
           "title": "Tab Autocomplete Model",
-          "markdownDescription": "The model used for tab autocompletion. If undefined, Continue will default to using qwen2.5-coder:1.5b on a local Ollama instance.\n\n*IMPORTANT*:\n\nIf you use a custom model, ensure that it is one trained for fill-in-the-middle completions. An instruct model is typically not well-suited to autocomplete and you may receive unsatisfactory completions.",
-          "x-intellij-html-description": "The model used for tab autocompletion. If undefined, Continue will default to using qwen2.5-coder:1.5b on a local Ollama instance.<br><br><i>IMPORTANT</i>:<br><br>If you use a custom model, ensure that it is one trained for fill-in-the-middle completions. An instruct model is typically not well-suited to autocomplete and you may receive unsatisfactory completions.",
+          "markdownDescription": "The model used for tab autocompletion. If undefined, the internal deployment will default to using qwen2.5-coder:1.5b on a local Ollama instance.\n\n*IMPORTANT*:\n\nIf you use a custom model, ensure that it is one trained for fill-in-the-middle completions. An instruct model is typically not well-suited to autocomplete and you may receive unsatisfactory completions.",
+          "x-intellij-html-description": "The model used for tab autocompletion. If undefined, the internal deployment will default to using qwen2.5-coder:1.5b on a local Ollama instance.<br><br><i>IMPORTANT</i>:<br><br>If you use a custom model, ensure that it is one trained for fill-in-the-middle completions. An instruct model is typically not well-suited to autocomplete and you may receive unsatisfactory completions.",
           "default": {
             "title": "Tab Autocomplete Model",
             "provider": "ollama",
@@ -3228,8 +3496,8 @@
         "tabAutocompleteOptions": {
           "title": "TabAutocompleteOptions",
           "type": "object",
-          "markdownDescription": "These options let you customize your tab-autocomplete experience. Read about all options in [the docs](https://docs.continue.dev/features/tab-autocomplete#configuration-options).",
-          "x-intellij-html-description": "These options let you customize your tab-autocomplete experience. Read about all options in <a href='https://docs.continue.dev/features/tab-autocomplete#configuration-options'>the docs</a>.",
+          "markdownDescription": "These options let you customize your tab-autocomplete experience. Read about all options in [the docs](http://127.0.0.1:3000/internal-docs).",
+          "x-intellij-html-description": "These options let you customize your tab-autocomplete experience. Read about all options in <a href='http://127.0.0.1:3000/internal-docs'>the docs</a>.",
           "properties": {
             "disable": {
               "type": "boolean",
@@ -3261,8 +3529,12 @@
               "description": "An optional template string to be used for autocomplete. It will be rendered with the Mustache templating language, and is passed the 'prefix' and 'suffix' variables."
             },
             "multilineCompletions": {
-              "enum": ["always", "never", "auto"],
-              "description": "If set to true, Continue will only complete a single line at a time."
+              "enum": [
+                "always",
+                "never",
+                "auto"
+              ],
+              "description": "If set to true, the internal deployment will only complete a single line at a time."
             },
             "useCache": {
               "type": "boolean",
@@ -3270,7 +3542,7 @@
             },
             "onlyMyCode": {
               "type": "boolean",
-              "description": "If set to true, Continue will not include any snippets from go to definition unless they are within your repository"
+              "description": "If set to true, the internal deployment will not include any snippets from go to definition unless they are within your repository"
             },
             "disableInFiles": {
               "description": "A list of files / glob patterns in which to disable tab autocomplete. For example, *.csv if you'd like to disable autocomplete in .csv files.",
@@ -3286,7 +3558,10 @@
           "type": "object",
           "properties": {
             "codeBlockToolbarPosition": {
-              "enum": ["top", "bottom"],
+              "enum": [
+                "top",
+                "bottom"
+              ],
               "default": "top",
               "description": "Whether to show the copy and apply code buttons at the top or bottom of code blocks in the sidebar."
             },
@@ -3317,7 +3592,10 @@
           "properties": {
             "provider": {
               "type": "string",
-              "enum": ["posthog", "logstash"],
+              "enum": [
+                "posthog",
+                "logstash"
+              ],
               "description": "The 3rd party analytics provider to use.",
               "default": "posthog",
               "markdownEnumDescriptions": [
@@ -3333,30 +3611,40 @@
               "description": "The client key to use for analytics"
             }
           },
-          "required": ["provider"],
+          "required": [
+            "provider"
+          ],
           "allOf": [
             {
               "if": {
                 "properties": {
                   "provider": {
-                    "enum": ["posthog"]
+                    "enum": [
+                      "posthog"
+                    ]
                   }
                 }
               },
               "then": {
-                "required": ["clientKey"]
+                "required": [
+                  "clientKey"
+                ]
               }
             },
             {
               "if": {
                 "properties": {
                   "provider": {
-                    "enum": ["logstash"]
+                    "enum": [
+                      "logstash"
+                    ]
                   }
                 }
               },
               "then": {
-                "required": ["url"]
+                "required": [
+                  "url"
+                ]
               }
             }
           ]
@@ -3428,7 +3716,10 @@
                     "default": false
                   }
                 },
-                "required": ["prompt", "title"]
+                "required": [
+                  "prompt",
+                  "title"
+                ]
               },
               "description": "Quick actions are a way to add custom commands to the Code Lens of function and class declarations."
             },
@@ -3474,7 +3765,9 @@
                         "properties": {
                           "type": {
                             "type": "string",
-                            "enum": ["stdio"]
+                            "enum": [
+                              "stdio"
+                            ]
                           },
                           "command": {
                             "type": "string"
@@ -3493,54 +3786,75 @@
                             "description": "Environment variables to pass to the command"
                           }
                         },
-                        "required": ["type", "command", "args"]
+                        "required": [
+                          "type",
+                          "command",
+                          "args"
+                        ]
                       },
                       {
                         "type": "object",
                         "properties": {
                           "type": {
                             "type": "string",
-                            "enum": ["websocket"]
+                            "enum": [
+                              "websocket"
+                            ]
                           },
                           "url": {
                             "type": "string",
                             "format": "uri"
                           }
                         },
-                        "required": ["type", "url"]
+                        "required": [
+                          "type",
+                          "url"
+                        ]
                       },
                       {
                         "type": "object",
                         "properties": {
                           "type": {
                             "type": "string",
-                            "enum": ["sse"]
+                            "enum": [
+                              "sse"
+                            ]
                           },
                           "url": {
                             "type": "string",
                             "format": "uri"
                           }
                         },
-                        "required": ["type", "url"]
+                        "required": [
+                          "type",
+                          "url"
+                        ]
                       },
                       {
                         "type": "object",
                         "properties": {
                           "type": {
                             "type": "string",
-                            "enum": ["streamable-http"]
+                            "enum": [
+                              "streamable-http"
+                            ]
                           },
                           "url": {
                             "type": "string",
                             "format": "uri"
                           }
                         },
-                        "required": ["type", "url"]
+                        "required": [
+                          "type",
+                          "url"
+                        ]
                       }
                     ]
                   }
                 },
-                "required": ["transport"]
+                "required": [
+                  "transport"
+                ]
               }
             }
           }

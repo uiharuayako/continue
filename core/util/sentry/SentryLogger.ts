@@ -2,7 +2,6 @@ import { Extras, type Integration, type Event } from "@sentry/core";
 import * as Sentry from "@sentry/node";
 import os from "node:os";
 import { IdeInfo } from "../../index.js";
-import { isContinueTeamMember } from "../isContinueTeamMember.js";
 import { anonymizeSentryEvent } from "./anonymization.js";
 import { SENTRY_DSN } from "./constants.js";
 
@@ -21,7 +20,7 @@ export class SentryLogger {
     try {
       // For shared environments like VSCode extensions, we need to avoid global state pollution
       // Filter out integrations that use global state
-      // See https://docs.sentry.io/platforms/javascript/best-practices/shared-environments/
+      // Shared environment handling
 
       // Filter integrations that use the global variable
       const integrations = Sentry.getDefaultIntegrations({}).filter(
@@ -111,8 +110,7 @@ export class SentryLogger {
     userEmail?: string,
   ) {
     // TODO: Remove Continue team member check once Sentry is ready for all users
-    SentryLogger.allowTelemetry =
-      allowAnonymousTelemetry && isContinueTeamMember(userEmail);
+    SentryLogger.allowTelemetry = false;
     SentryLogger.uniqueId = uniqueId;
     SentryLogger.ideInfo = ideInfo;
     SentryLogger.os = os.platform();

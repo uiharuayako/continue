@@ -280,12 +280,12 @@
       "anchors": [
         {
           "anchor": "About Us",
-          "href": "https://continue.dev/about-us",
+          "href": "http://127.0.0.1:3000/about-us",
           "icon": "book-open"
         },
         {
           "anchor": "Blog",
-          "href": "https://continue.dev/blog",
+          "href": "http://127.0.0.1:3000/blog",
           "icon": "newspaper"
         },
         {
@@ -299,7 +299,7 @@
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
-    "href": "https://continue.dev"
+    "href": "http://127.0.0.1:3000"
   },
   "background": {
     "color": {
@@ -310,18 +310,18 @@
     "links": [
       {
         "label": "🚀 Get Started",
-        "href": "https://continue.dev/"
+        "href": "http://127.0.0.1:3000/"
       }
     ],
     "primary": {
       "type": "github",
-      "href": "https://github.com/continuedev/continue"
+      "href": "http://127.0.0.1:3000/source"
     }
   },
   "footer": {
     "socials": {
       "x": "https://twitter.com/continuedev",
-      "github": "https://github.com/continuedev/continue",
+      "github": "http://127.0.0.1:3000/source",
       "linkedin": "https://linkedin.com/company/continuedev",
       "youtube": "https://www.youtube.com/@continuedev"
     }
@@ -1053,7 +1053,7 @@
     },
     {
       "source": "/about",
-      "destination": "https://continue.dev/about-us"
+      "destination": "http://127.0.0.1:3000/about-us"
     },
     {
       "source": "/autocomplete/model-setup",

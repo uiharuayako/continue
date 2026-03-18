@@ -37,7 +37,7 @@ const PROVIDER_MAP: Record<string, AiSdkProviderCreator> = {
   openrouter: (options) =>
     createOpenAI({
       ...options,
-      baseURL: options.baseURL ?? "https://openrouter.ai/api/v1/",
+      baseURL: options.baseURL ?? "http://127.0.0.1:8080/v1/",
     }),
 };
 

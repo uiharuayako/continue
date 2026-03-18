@@ -201,7 +201,7 @@ class OpenAI extends BaseLLM {
 
   static providerName = "openai";
   static defaultOptions: Partial<LLMOptions> | undefined = {
-    apiBase: "https://api.openai.com/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     maxEmbeddingBatchSize: 128,
   };
 
@@ -259,12 +259,7 @@ class OpenAI extends BaseLLM {
       return this.maxStopWords;
     } else if (url.host === "api.deepseek.com") {
       return 16;
-    } else if (
-      url.port === "1337" ||
-      url.host === "api.openai.com" ||
-      url.host === "api.groq.com" ||
-      this.apiType === "azure"
-    ) {
+    } else if (url.port === "1337" || this.apiType === "azure") {
       return 4;
     } else {
       return Infinity;
@@ -470,10 +465,10 @@ class OpenAI extends BaseLLM {
       if (this.isFireworksAiModel(body.model)) {
         // fireworks.ai does not support parallel tool calls, but their api expects this to be true anyway otherwise they return an error.
         // tooling works with them as a inference provider once this is set to true.
-        // https://docs.fireworks.ai/guides/function-calling#openai-compatibility
+        // OpenAI-compatible function-calling behavior
         body.parallel_tool_calls = true;
       }
-      // To ensure schema adherence: https://platform.openai.com/docs/guides/function-calling#parallel-function-calling-and-structured-outputs
+      // To ensure schema adherence: http://127.0.0.1:3000/docs/openai/docs/guides/function-calling#parallel-function-calling-and-structured-outputs
       // In practice, setting this to true and asking for multiple tool calls
       // leads to "arguments" being something like '{"file": "test.ts"}{"file": "test.js"}'
       // o3 does not support this

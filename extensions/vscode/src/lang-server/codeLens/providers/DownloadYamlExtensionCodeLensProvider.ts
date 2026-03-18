@@ -24,7 +24,7 @@ export class DownloadYamlExtensionCodeLensProvider
       command: {
         title: "📖 View Continue Reference",
         command: "vscode.open",
-        arguments: [vscode.Uri.parse("https://docs.continue.dev/reference")],
+        arguments: [vscode.Uri.parse("http://127.0.0.1:3000/docs/reference")],
       },
       isResolved: true,
     };

@@ -9,6 +9,7 @@ import {
   mergeConfigYamlRequestOptions,
   ModelRole,
 } from "@continuedev/config-yaml";
+import { isEnterpriseModeEnabled } from "@continuedev/fetch";
 import * as JSONC from "comment-json";
 
 import {
@@ -139,6 +140,10 @@ function loadSerializedConfig(
 
   if (config.allowAnonymousTelemetry === undefined) {
     config.allowAnonymousTelemetry = true;
+  }
+
+  if (isEnterpriseModeEnabled()) {
+    config.allowAnonymousTelemetry = false;
   }
 
   if (ideSettings.remoteConfigServerUrl) {

@@ -4,11 +4,11 @@ import OpenAI from "./OpenAI.js";
 
 class Nvidia extends OpenAI {
   // NVIDIA NIMs currently limits the number of stops for Starcoder 2 to 4
-  // https://docs.api.nvidia.com/nim/reference/bigcode-starcoder2-7b-infer
+  // Internal NIM-compatible endpoint reference
   maxStopWords = 4;
   static providerName = "nvidia";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://integrate.api.nvidia.com/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     useLegacyCompletionsEndpoint: false,
     maxEmbeddingBatchSize: 96,
   };

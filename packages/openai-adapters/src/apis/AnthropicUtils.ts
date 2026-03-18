@@ -25,9 +25,9 @@ export function getAnthropicErrorMessage(response: ErrorResponse): string {
     case "rate_limit_error":
       return "Your account has hit a rate limit.";
     case "overloaded_error":
-      return "Anthropic's API is temporarily overloaded. Please check their status page: https://status.anthropic.com/#past-incidents";
+      return "The configured internal Anthropic-compatible service is temporarily overloaded.";
     case "timeout_error":
-      return "Anthropic API timed out. Please check their status page: https://status.anthropic.com/#past-incidents";
+      return "The configured internal Anthropic-compatible service timed out.";
     case "billing_error":
     default:
       return response.error.message;

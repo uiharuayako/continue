@@ -62,7 +62,7 @@ class Bedrock extends BaseLLM {
   constructor(options: LLMOptions) {
     super(options);
     if (!options.apiBase) {
-      this.apiBase = `https://bedrock-runtime.${options.region}.amazonaws.com`;
+      this.apiBase = `http://127.0.0.1:8080/bedrock-runtime.${options.region}.amazonaws.com`;
     }
 
     this.requestOptions = {
@@ -319,7 +319,7 @@ class Bedrock extends BaseLLM {
         topP: options.topP,
         // TODO: The current approach selects the first 4 items from the list to comply with Bedrock's requirement
         // of having at most 4 stop sequences, as per the AWS documentation:
-        // https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_InferenceConfiguration.html
+        // Inference configuration follows the Bedrock-compatible adapter contract
         // However, it might be better to implement a strategy that dynamically selects the most appropriate stop sequences
         // based on the context.
         // TODO: Additionally, consider implementing a global exception handler for the providers to give users clearer feedback.
@@ -503,7 +503,7 @@ class Bedrock extends BaseLLM {
     // If caching is enabled, we add cache_control parameter to the last two user messages
     // The second-to-last because it retrieves potentially already cached contents,
     // The last one because we want it cached for later retrieval.
-    // See: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+    // Prompt caching follows the Bedrock-compatible adapter contract
     if (
       this.cacheBehavior?.cacheConversation ||
       this.completionOptions.promptCaching

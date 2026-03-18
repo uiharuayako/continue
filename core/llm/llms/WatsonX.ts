@@ -31,7 +31,7 @@ class WatsonX extends BaseLLM {
       // watsonx SaaS
       const wxToken = await (
         await this.fetch(
-          `https://iam.cloud.ibm.com/identity/token?apikey=${this.apiKey}&grant_type=urn:ibm:params:oauth:grant-type:apikey`,
+          `http://127.0.0.1:8080/identity/token?apikey=${this.apiKey}&grant_type=urn:ibm:params:oauth:grant-type:apikey`,
           {
             method: "POST",
             headers: {

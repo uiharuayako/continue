@@ -24,7 +24,7 @@ import {
 } from "./base.js";
 
 export class CohereApi implements BaseLlmApi {
-  apiBase: string = "https://api.cohere.com/v1";
+  apiBase: string = "http://127.0.0.1:8080/v1";
 
   static maxStopSequences = 5;
 

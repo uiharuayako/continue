@@ -15,7 +15,7 @@ export function mockOpenAIChat(
   options: MockAPIOptions = {},
 ): nock.Scope {
   const {
-    baseURL = "https://api.openai.com",
+    baseURL = "http://127.0.0.1:8080",
     delay = 0,
     error = false,
   } = options;
@@ -57,7 +57,7 @@ export function mockOpenAIStream(
   options: MockAPIOptions = {},
 ): nock.Scope {
   const {
-    baseURL = "https://api.openai.com",
+    baseURL = "http://127.0.0.1:8080",
     delay = 0,
     error = false,
   } = options;
@@ -119,7 +119,7 @@ export function mockWorkOSAuth(options: {
   } = options;
 
   // Mock token exchange
-  nock("https://api.workos.com")
+  nock("http://127.0.0.1:8080")
     .post("/user_management/authenticate")
     .reply(
       error ? 401 : 200,
@@ -132,13 +132,13 @@ export function mockWorkOSAuth(options: {
     );
 
   // Mock get user info
-  nock("https://api.workos.com")
+  nock("http://127.0.0.1:8080")
     .get("/user_management/users/me")
     .matchHeader("authorization", `Bearer ${accessToken}`)
     .reply(error ? 401 : 200, error ? { error: "Unauthorized" } : userInfo);
 
   // Mock list organizations
-  nock("https://api.workos.com")
+  nock("http://127.0.0.1:8080")
     .get("/user_management/organizations")
     .matchHeader("authorization", `Bearer ${accessToken}`)
     .reply(

@@ -38,7 +38,7 @@ export const modelCapabilitySchema = z.union([
   z.literal("tool_use"),
   z.literal("image_input"),
   z.literal("next_edit"),
-  z.string(), // Needed for forwards compatibility, see https://github.com/continuedev/continue/pull/7676
+  z.string(), // Needed for forwards compatibility, see http://127.0.0.1:3000/source/pull/7676
 ]);
 
 // not ideal but lose type suggestions if use z.infer because of the string fallback
@@ -195,37 +195,17 @@ const baseModelFields = {
   autocompleteOptions: autocompleteOptionsSchema.optional(),
 };
 
-export const modelSchema = z.union([
-  z.object({
-    ...baseModelFields,
-    provider: z.literal("continue-proxy"),
-    apiKeyLocation: z.string().optional(),
-    envSecretLocations: z.record(z.string(), z.string()).optional(),
-    orgScopeId: z.string().nullable(),
-    onPremProxyUrl: z.string().nullable(),
-  }),
-  z.object({
-    ...baseModelFields,
-    provider: z.string().refine((val) => val !== "continue-proxy"),
-    sourceFile: z.string().optional(),
-  }),
-]);
+export const modelSchema = z.object({
+  ...baseModelFields,
+  provider: z.literal("openai"),
+  sourceFile: z.string().optional(),
+});
 
-export const partialModelSchema = z.union([
-  z
-    .object({
-      ...baseModelFields,
-      provider: z.literal("continue-proxy"),
-      apiKeyLocation: z.string().optional(),
-      envSecretLocations: z.record(z.string(), z.string()).optional(),
-    })
-    .partial(),
-  z
-    .object({
-      ...baseModelFields,
-      provider: z.string().refine((val) => val !== "continue-proxy"),
-    })
-    .partial(),
-]);
+export const partialModelSchema = z
+  .object({
+    ...baseModelFields,
+    provider: z.literal("openai"),
+  })
+  .partial();
 
 export type ModelConfig = z.infer<typeof modelSchema>;

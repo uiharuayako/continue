@@ -124,7 +124,7 @@ export function CliInstallBanner({
                 onClick={() =>
                   ideMessenger.post(
                     "openUrl",
-                    "https://docs.continue.dev/guides/cli",
+                    "http://127.0.0.1:3000/docs/guides/cli",
                   )
                 }
                 className="cursor-pointer underline hover:brightness-125"

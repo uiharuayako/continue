@@ -1,6 +1,6 @@
 export const NEW_SESSION_TITLE = "New Session";
 
 export const GITHUB_LINK =
-  "https://github.com/continuedev/continue/issues/new/choose";
+  "http://127.0.0.1:3000/source/issues/new/choose";
 export const DISCUSSIONS_LINK =
-  "https://github.com/continuedev/continue/discussions";
+  "http://127.0.0.1:3000/source/discussions";

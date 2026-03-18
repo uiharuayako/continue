@@ -6,7 +6,7 @@ import OpenAI from "./OpenAI.js";
 class TARS extends OpenAI {
   static providerName = "tars";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.router.tetrate.ai/v1",
+    apiBase: "http://127.0.0.1:8080/v1/v1",
     model: "gpt-5-mini",
     promptTemplates: {
       edit: osModelsEditPrompt,

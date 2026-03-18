@@ -7,7 +7,7 @@ import OpenAI from "./OpenAI.js";
 class Moonshot extends OpenAI {
   static providerName = "moonshot";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.moonshot.cn/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     model: "moonshot-v1-8k",
     promptTemplates: {
       edit: osModelsEditPrompt,

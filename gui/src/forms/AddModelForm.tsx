@@ -22,9 +22,9 @@ interface AddModelFormProps {
 }
 
 const MODEL_PROVIDERS_URL =
-  "https://docs.continue.dev/customize/model-providers";
-const CODESTRAL_URL = "https://console.mistral.ai/codestral";
-const CONTINUE_SETUP_URL = "https://docs.continue.dev/setup/overview";
+  "http://127.0.0.1:3000/docs/customize/model-providers";
+const CODESTRAL_URL = "http://127.0.0.1:3000/docs/models";
+const CONTINUE_SETUP_URL = "http://127.0.0.1:3000/docs/setup/overview";
 
 export function AddModelForm({
   onDone,

@@ -5,7 +5,7 @@
 .DESCRIPTION
     Installs Node.js (if needed) and the Continue CLI globally
 .EXAMPLE
-    irm https://continue.dev/install.ps1 | iex
+    irm http://127.0.0.1:3000/install.ps1 | iex
 .NOTES
     Supports Windows 10/11, Windows Server 2016+
     Requires internet connectivity

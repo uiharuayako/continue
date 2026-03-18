@@ -26,7 +26,7 @@ export class WatsonXApi implements BaseLlmApi {
   deploymentId?: string;
 
   constructor(protected config: WatsonXConfig) {
-    this.apiBase = config.apiBase ?? "https://us-south.ml.cloud.ibm.com";
+    this.apiBase = config.apiBase ?? "http://127.0.0.1:8080";
     if (!this.apiBase.endsWith("/")) {
       this.apiBase += "/";
     }
@@ -40,7 +40,7 @@ export class WatsonXApi implements BaseLlmApi {
       // watsonx SaaS
       const wxToken = (await (
         await customFetch(this.config.requestOptions)(
-          `https://iam.cloud.ibm.com/identity/token?apikey=${this.config.apiKey}&grant_type=urn:ibm:params:oauth:grant-type:apikey`,
+          `http://127.0.0.1:8080/identity/token?apikey=${this.config.apiKey}&grant_type=urn:ibm:params:oauth:grant-type:apikey`,
           {
             method: "POST",
             headers: {
@@ -59,7 +59,7 @@ export class WatsonXApi implements BaseLlmApi {
       // if (this.config.env.bearerTokenRequired) {
       // In certain WatsonX environments, ZenApiKey authentication is disabled,
       // and it's necessary to call this endpoint with username+api_key to get a bearer token.
-      // See the docs: https://www.ibm.com/docs/en/watsonx/w-and-w/2.1.0?topic=keys-generating-bearer-token
+      // Use the bearer token flow documented by your internal watsonx deployment
       // Ask @sestinj why the rest is commented out.
       const base64Decoded = Buffer.from(
         this.config.apiKey ?? "",

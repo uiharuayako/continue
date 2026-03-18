@@ -10,7 +10,7 @@ class OpenRouter extends OpenAI {
   protected supportsReasoningField = true;
   protected supportsReasoningDetailsField = true;
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://openrouter.ai/api/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     model: "gpt-4o-mini",
     promptTemplates: {
       edit: osModelsEditPrompt,

@@ -54,7 +54,7 @@ import {
 } from "./base.js";
 
 export class AnthropicApi implements BaseLlmApi {
-  apiBase: string = "https://api.anthropic.com/v1/";
+  apiBase: string = "http://127.0.0.1:8080/v1/";
 
   constructor(
     protected config: AnthropicConfig & {
@@ -370,7 +370,7 @@ export class AnthropicApi implements BaseLlmApi {
       total_tokens: 0,
     };
     for await (const event of streamSse(response)) {
-      // https://docs.anthropic.com/en/api/messages-streaming#event-types
+      // Anthropic-compatible streaming event types
       const rawEvent = event as RawMessageStreamEvent;
       switch (rawEvent.type) {
         case "content_block_start":
@@ -397,7 +397,7 @@ export class AnthropicApi implements BaseLlmApi {
           usage.completion_tokens = deltaEvent.usage?.output_tokens ?? 0;
           break;
         case "content_block_delta":
-          // https://docs.anthropic.com/en/api/messages-streaming#delta-types
+          // Anthropic-compatible delta event types
           const blockDeltaEvent = rawEvent as RawContentBlockDeltaEvent;
           switch (blockDeltaEvent.delta.type) {
             case "text_delta":

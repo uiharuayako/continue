@@ -82,7 +82,7 @@ export function AccountDropdown() {
 
               <ListboxOption
                 onClick={() =>
-                  ideMessenger.post("openUrl", "https://continue.dev/settings")
+                  ideMessenger.post("openUrl", "http://127.0.0.1:3000/settings")
                 }
                 value="manage-account"
               >

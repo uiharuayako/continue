@@ -4,7 +4,7 @@ import { Chunk, LLMOptions } from "../../index.js";
 import OpenAI from "./OpenAI.js";
 
 /**used to check a valid response from voyage is received
- * reference: https://docs.voyageai.com/reference/reranker-api
+ * Reference: internal reranker API documentation
  */
 const VoyageRerankSuccessResponseSchema = z.object({
   data: z.array(
@@ -19,7 +19,7 @@ const VoyageRerankSuccessResponseSchema = z.object({
 class Voyage extends OpenAI {
   static providerName = "voyage";
   static defaultOptions: Partial<LLMOptions> | undefined = {
-    apiBase: "https://api.voyageai.com/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     maxEmbeddingBatchSize: 128,
   };
 

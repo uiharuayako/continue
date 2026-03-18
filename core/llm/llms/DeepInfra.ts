@@ -5,13 +5,13 @@ import OpenAI from "./OpenAI.js";
 class DeepInfra extends OpenAI {
   static providerName = "deepinfra";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.deepinfra.com/v1/openai/",
+    apiBase: "http://127.0.0.1:8080/v1/",
   };
   maxStopWords: number | undefined = 16;
 
   protected async _embed(chunks: string[]): Promise<number[][]> {
     const resp = await this.fetch(
-      `https://api.deepinfra.com/v1/inference/${this.model}`,
+      new URL("embeddings", this.apiBase).toString(),
       {
         method: "POST",
         headers: {

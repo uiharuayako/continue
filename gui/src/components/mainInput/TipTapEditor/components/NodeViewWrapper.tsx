@@ -12,7 +12,7 @@ export const NodeViewWrapper: React.FC<NodeViewWrapperProps> = ({
   children,
 }) => {
   // Not setting this as a "p" will cause issues with foreign keyboards
-  // See https://github.com/continuedev/continue/issues/3199
+  // See http://127.0.0.1:3000/source/issues/3199
   const nodeViewWrapperTag: TiptapNodeViewWrapperProps["as"] = "p";
 
   return (

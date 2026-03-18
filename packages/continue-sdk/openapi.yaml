@@ -7,9 +7,9 @@ info:
   version: 1.0.0
   contact:
     name: Continue Dev Team
-    url: https://continue.dev
+    url: http://127.0.0.1:3000
 servers:
-  - url: https://api.continue.dev
+  - url: http://127.0.0.1:8080
     description: Production server
   - url: http://localhost:3001
     description: Local development server

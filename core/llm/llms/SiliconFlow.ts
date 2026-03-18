@@ -7,7 +7,7 @@ import OpenAI from "./OpenAI.js";
 class SiliconFlow extends OpenAI {
   static providerName = "siliconflow";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.siliconflow.cn/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     model: "Qwen/Qwen2.5-Coder-32B-Instruct",
     promptTemplates: {
       edit: osModelsEditPrompt,

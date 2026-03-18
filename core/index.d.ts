@@ -401,7 +401,7 @@ export interface ThinkingChatMessage {
 }
 
 /**
- * This is meant to be equivalent to the OpenAI [usage object](https://platform.openai.com/docs/api-reference/chat/object#chat/object-usage)
+ * This is meant to be equivalent to the OpenAI [usage object](http://127.0.0.1:3000/docs/openai/docs/api-reference/chat/object#chat/object-usage)
  * but potentially with additional information that is needed for other providers.
  */
 export interface Usage {
@@ -1774,7 +1774,7 @@ export type ContinueRcJson = Partial<SerializedContinueConfig> & {
 
 // config.ts - give users simplified interfaces
 export interface Config {
-  /** If set to true, Continue will collect anonymous usage data to improve the product. If set to false, we will collect nothing. Read here to learn more: https://docs.continue.dev/telemetry */
+  /** If set to true, Continue will collect anonymous usage data to improve the product. If set to false, we will collect nothing. Read here to learn more: http://127.0.0.1:3000/docs/telemetry */
   allowAnonymousTelemetry?: boolean;
   /** Each entry in this array will originally be a JSONModelDescription, the same object from your config.json, but you may add CustomLLMs.
    * A CustomLLM requires you only to define an AsyncGenerator that calls the LLM and yields string updates. You can choose to define either `streamCompletion` or `streamChat` (or both).

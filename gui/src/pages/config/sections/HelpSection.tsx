@@ -184,7 +184,7 @@ export function HelpSection() {
                 description="Learn how to configure and use Continue"
                 icon={LinkIcon}
                 onClick={() =>
-                  ideMessenger.post("openUrl", "https://docs.continue.dev/")
+                  ideMessenger.post("openUrl", "http://127.0.0.1:3000/docs/")
                 }
               />
 
@@ -195,7 +195,7 @@ export function HelpSection() {
                 onClick={() =>
                   ideMessenger.post(
                     "openUrl",
-                    "https://github.com/continuedev/continue/issues/new/choose",
+                    "http://127.0.0.1:3000/source/issues/new/choose",
                   )
                 }
               />
@@ -207,7 +207,7 @@ export function HelpSection() {
                 onClick={() =>
                   ideMessenger.post(
                     "openUrl",
-                    "https://github.com/continuedev/continue/discussions",
+                    "http://127.0.0.1:3000/source/discussions",
                   )
                 }
               />

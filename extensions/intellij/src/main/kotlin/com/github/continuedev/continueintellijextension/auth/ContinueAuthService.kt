@@ -37,13 +37,13 @@ class ContinueAuthService {
     private fun getControlPlaneUrl(): String {
         val env = service<ContinueExtensionSettings>().continueState.continueTestEnvironment;
         when (env) {
-            "none" -> return "https://control-plane-api-service-i3dqylpbqa-uc.a.run.app"
+            "none" -> return "http://127.0.0.1:8080"
             "local" -> return "http://localhost:3001"
-            "production" -> return "https://api.continue.dev"
-            "test" -> return "https://api-test.continue.dev"
+            "production" -> return "http://127.0.0.1:8080"
+            "test" -> return "http://127.0.0.1:8080"
         }
 
-        return "https://control-plane-api-service-i3dqylpbqa-uc.a.run.app"
+        return "http://127.0.0.1:8080"
     }
 
     init {

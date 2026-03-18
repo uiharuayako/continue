@@ -45,7 +45,7 @@ export const FatalErrorIndicator = () => {
           onClick={() => {
             ideMessenger.post(
               "openUrl",
-              "https://docs.continue.dev/troubleshooting",
+              "http://127.0.0.1:3000/docs/troubleshooting",
             );
           }}
           className="cursor-pointer underline"

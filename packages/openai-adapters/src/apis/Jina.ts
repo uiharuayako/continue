@@ -19,7 +19,7 @@ import {
 } from "./base.js";
 
 export class JinaApi implements BaseLlmApi {
-  apiBase: string = "https://api.jina.ai/v1/";
+  apiBase: string = "http://127.0.0.1:8080/v1/";
 
   constructor(protected config: JinaConfig) {
     this.apiBase = config.apiBase ?? this.apiBase;

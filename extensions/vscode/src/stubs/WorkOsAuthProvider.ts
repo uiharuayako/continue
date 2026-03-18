@@ -469,75 +469,11 @@ export class WorkOsAuthProvider implements AuthenticationProvider, Disposable {
     hubEnv: HubEnv,
     scopes: string[] = [],
   ) {
-    return await window.withProgress<string>(
-      {
-        location: ProgressLocation.Notification,
-        title: "Signing in to Continue...",
-        cancellable: true,
-      },
-      async (_, token) => {
-        const stateId = uuidv4();
-
-        this._pendingStates.push(stateId);
-
-        const scopeString = scopes.join(" ");
-
-        const url = new URL("https://api.workos.com/user_management/authorize");
-        const params = {
-          response_type: "code",
-          client_id: hubEnv.WORKOS_CLIENT_ID,
-          redirect_uri: this.redirectUri,
-          state: stateId,
-          code_challenge: codeChallenge,
-          code_challenge_method: "S256",
-          provider: "authkit",
-          screen_hint: WorkOsAuthProvider.useOnboardingUri
-            ? "sign-up"
-            : "sign-in",
-        };
-
-        Object.keys(params).forEach((key) =>
-          url.searchParams.append(key, params[key as keyof typeof params]),
-        );
-
-        const oauthUrl = url;
-        if (oauthUrl) {
-          await env.openExternal(Uri.parse(oauthUrl.toString()));
-        } else {
-          return;
-        }
-
-        let codeExchangePromise = this._codeExchangePromises.get(scopeString);
-        if (!codeExchangePromise) {
-          codeExchangePromise = promiseFromEvent(
-            this._uriHandler.event,
-            this.handleUri(scopes),
-          );
-          this._codeExchangePromises.set(scopeString, codeExchangePromise);
-        }
-
-        try {
-          return await Promise.race([
-            codeExchangePromise.promise,
-            new Promise<string>(
-              (_, reject) =>
-                setTimeout(() => reject("Cancelled"), 60 * 60 * 1_000), // 60min timeout
-            ),
-            promiseFromEvent<any, any>(
-              token.onCancellationRequested,
-              (_, __, reject) => {
-                reject("User Cancelled");
-              },
-            ).promise,
-          ]);
-        } finally {
-          this._pendingStates = this._pendingStates.filter(
-            (n) => n !== stateId,
-          );
-          codeExchangePromise?.cancel.fire();
-          this._codeExchangePromises.delete(scopeString);
-        }
-      },
+    void codeChallenge;
+    void hubEnv;
+    void scopes;
+    throw new Error(
+      "External browser sign-in is disabled in this internal-only build. Configure continue.remoteConfigServerUrl and your internal control-plane URL instead.",
     );
   }
 
@@ -582,24 +518,12 @@ export class WorkOsAuthProvider implements AuthenticationProvider, Disposable {
     codeVerifier: string,
     hubEnv: HubEnv,
   ) {
-    const resp = await fetch(
-      "https://api.workos.com/user_management/authenticate",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          client_id: hubEnv.WORKOS_CLIENT_ID,
-          code_verifier: codeVerifier,
-          grant_type: "authorization_code",
-          code: token,
-        }),
-      },
+    void token;
+    void codeVerifier;
+    void hubEnv;
+    throw new Error(
+      "External browser sign-in is disabled in this internal-only build.",
     );
-    const text = await resp.text();
-    const data = JSON.parse(text);
-    return data;
   }
 }
 

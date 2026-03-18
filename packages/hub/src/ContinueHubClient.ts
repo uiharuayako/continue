@@ -5,6 +5,7 @@ import {
   FullSlug,
   SecretResult,
 } from "@continuedev/config-yaml";
+import { assertUrlAllowed } from "@continuedev/fetch";
 import { IContinueHubClient } from "./IContinueHubClient.js";
 
 interface ContinueHubClientOptions {
@@ -20,12 +21,13 @@ export class ContinueHubClient implements IContinueHubClient {
 
   constructor(options: ContinueHubClientOptions) {
     this.apiKey = options.apiKey;
-    this.apiBase = options.apiBase ?? "https://api.continue.dev";
+    this.apiBase = options.apiBase ?? "http://127.0.0.1:8080";
     this.fetchOptions = options.fetchOptions;
   }
 
   private async request(path: string, init: RequestInit): Promise<Response> {
     const url = new URL(path, this.apiBase).toString();
+    assertUrlAllowed(url, "hub request");
 
     const finalInit: RequestInit = {
       ...this.fetchOptions,

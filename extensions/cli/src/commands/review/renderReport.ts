@@ -130,9 +130,9 @@ function renderTextReport(
     lines.push(
       isTTY
         ? chalk.dim(
-            "Tip: Run these automatically on every PR → https://continue.dev",
+            "Tip: Run these automatically on every PR → http://127.0.0.1:3000",
           )
-        : "Tip: Run these automatically on every PR → https://continue.dev",
+        : "Tip: Run these automatically on every PR → http://127.0.0.1:3000",
     );
   }
 

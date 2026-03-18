@@ -6,7 +6,7 @@ export class OVHcloud extends OpenAI {
   static providerName = "ovhcloud";
 
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     model: "Qwen2.5-Coder-32B-Instruct",
     useLegacyCompletionsEndpoint: false,
   };

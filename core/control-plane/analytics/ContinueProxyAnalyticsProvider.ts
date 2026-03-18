@@ -1,6 +1,4 @@
 import { Analytics } from "@continuedev/config-types";
-import fetch from "node-fetch";
-
 import { ControlPlaneClient } from "../client.js";
 
 import {
@@ -16,29 +14,8 @@ export default class ContinueProxyAnalyticsProvider
 
   controlPlaneClient?: ControlPlaneClient;
 
-  async capture(
-    event: string,
-    properties: { [key: string]: any },
-  ): Promise<void> {
-    if (!this.controlPlaneProxyInfo?.workspaceId) {
-      return;
-    }
-
-    const url = new URL(
-      `proxy/analytics/${this.controlPlaneProxyInfo.workspaceId}/capture`,
-      this.controlPlaneProxyInfo?.controlPlaneProxyUrl,
-    ).toString();
-    void fetch(url, {
-      method: "POST",
-      body: JSON.stringify({
-        event,
-        properties,
-        uniqueId: this.uniqueId,
-      }),
-      headers: {
-        Authorization: `Bearer ${await this.controlPlaneClient?.getAccessToken()}`,
-      },
-    });
+  async capture(_event: string, _properties: { [key: string]: any }): Promise<void> {
+    return;
   }
 
   async setup(

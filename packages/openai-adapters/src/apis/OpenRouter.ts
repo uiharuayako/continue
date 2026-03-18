@@ -12,7 +12,7 @@ export class OpenRouterApi extends OpenAIApi {
   constructor(config: OpenRouterConfig) {
     super({
       ...config,
-      apiBase: config.apiBase ?? "https://openrouter.ai/api/v1/",
+      apiBase: config.apiBase ?? "http://127.0.0.1:8080/v1/",
     });
   }
 

@@ -318,8 +318,8 @@ export class MCPService
     try {
       if (unrendered.length > 0) {
         const message = `${serverConfig.name} MCP Server has unresolved secrets: ${unrendered.join(", ")}
-For personal use you can set the secret in the hub at https://continue.dev/settings/secrets or pass it to the CLI environment.
-Org-level secrets can only be used for MCP by Background Agents (https://docs.continue.dev/hub/agents/overview) when \"Include in Env\" is enabled for the secret.`;
+For personal use you can set the secret in the hub at http://127.0.0.1:3000/settings/secrets or pass it to the CLI environment.
+Org-level secrets can only be used for MCP by Background Agents (http://127.0.0.1:3000/docs/hub/agents/overview) when \"Include in Env\" is enabled for the secret.`;
         if (this.isHeadless) {
           throw new Error(message);
         } else {

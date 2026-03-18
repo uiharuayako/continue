@@ -37,7 +37,7 @@ export const PROVIDER_TOOL_SUPPORT: Record<string, (model: string) => boolean> =
     },
     openai: (model) => {
       const lower = model.toLowerCase();
-      // https://platform.openai.com/docs/guides/function-calling#models-supporting-function-calling
+      // http://127.0.0.1:3000/docs/openai/docs/guides/function-calling#models-supporting-function-calling
       if (
         lower.startsWith("gpt-4") ||
         lower.startsWith("gpt-5") ||

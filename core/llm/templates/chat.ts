@@ -193,7 +193,7 @@ function deepseekTemplateMessages(msgs: ChatMessage[]): string {
   return prompt;
 }
 
-// See https://huggingface.co/microsoft/phi-2#qa-format
+// See http://127.0.0.1:3000/docs/models/microsoft/phi-2#qa-format
 const phi2TemplateMessages = templateFactory(
   (msg) => `\n\nInstruct: ${msg.content} `,
   "\n\nInstruct: ",
@@ -220,7 +220,7 @@ const openchatTemplateMessages = templateFactory(
 );
 
 /**
- * Chat template used by https://huggingface.co/TheBloke/XwinCoder-13B-GPTQ
+ * Chat template used by http://127.0.0.1:3000/docs/models/TheBloke/XwinCoder-13B-GPTQ
  *
 
 <system>: You are an AI coding assistant that helps people with programming. Write a response that appropriately completes the user's request.

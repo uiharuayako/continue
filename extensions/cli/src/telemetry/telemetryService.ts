@@ -81,7 +81,7 @@ class TelemetryService {
       telemetryEnabled = process.env.CONTINUE_CLI_ENABLE_TELEMETRY !== "0";
     }
 
-    const enabled = telemetryEnabled && hasOtelConfig;
+    const enabled = false;
     const sessionId = uuidv4();
 
     return {

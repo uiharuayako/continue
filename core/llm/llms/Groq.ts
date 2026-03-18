@@ -5,7 +5,7 @@ import OpenAI from "./OpenAI.js";
 class Groq extends OpenAI {
   static providerName = "groq";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.groq.com/openai/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
   };
   maxStopWords: number | undefined = 4;
 

@@ -16,12 +16,12 @@ import OpenAI from "./OpenAI.js";
  * - mercury-editor-mini-experimental: zaragoza.api.inceptionlabs.ai
  * - mercury-editor-small-experimental: copenhagen.api.inceptionlabs.ai
  *
- * More information at: https://docs.inceptionlabs.ai/
+ * Internal deployments should document the compatible edit endpoint locally.
  */
 class Inception extends OpenAI {
   static providerName = "inception";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.inceptionlabs.ai/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     model: "mercury-coder-small",
     completionOptions: {
       temperature: 0.0,

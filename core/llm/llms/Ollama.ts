@@ -29,7 +29,7 @@ type OllamaChatMessage = {
   }[];
 };
 
-// See https://github.com/ollama/ollama/blob/main/docs/modelfile.md for details on each parameter
+// See your internal Ollama deployment documentation for parameter details
 interface OllamaModelFileParams {
   mirostat?: number;
   mirostat_eta?: number;
@@ -64,7 +64,7 @@ interface OllamaModelFileParams {
   use_mlock?: boolean;
 }
 
-// See https://github.com/ollama/ollama/blob/main/docs/api.md
+// See your internal Ollama deployment documentation for API details
 interface OllamaBaseOptions {
   model: string; // the model name
   options?: OllamaModelFileParams; // additional model parameters listed in the documentation for the Modelfile such as temperature
@@ -284,7 +284,7 @@ class Ollama extends BaseLLM implements ModelInstaller {
   }
 
   get contextLength() {
-    const DEFAULT_OLLAMA_CONTEXT_LENGTH = 8192; // twice of https://github.com/ollama/ollama/blob/29ddfc2cab7f5a83a96c3133094f67b22e4f27d1/envconfig/config.go#L185
+    const DEFAULT_OLLAMA_CONTEXT_LENGTH = 8192; // doubled from the default internal Ollama context length
     return this._contextLength ?? DEFAULT_OLLAMA_CONTEXT_LENGTH;
   }
 

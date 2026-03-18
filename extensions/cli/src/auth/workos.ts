@@ -274,36 +274,7 @@ export async function isAuthenticated(): Promise<boolean> {
  * Request device authorization from WorkOS
  */
 async function requestDeviceAuthorization(): Promise<DeviceAuthorizationResponse> {
-  try {
-    const params = new URLSearchParams({
-      client_id: env.workOsClientId,
-      screen_hint: "sign-up",
-    });
-
-    // Use WorkOS User Management device authorization endpoint
-    const response = await fetch(
-      "https://api.workos.com/user_management/authorize/device",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: params,
-      },
-    );
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-    }
-
-    return await response.json();
-  } catch (error: any) {
-    console.error(
-      chalk.red("Device authorization error:"),
-      error.message || error,
-    );
-    throw error;
-  }
+  throw new Error("Browser sign-in is disabled in this internal-only build.");
 }
 
 /**
@@ -314,92 +285,10 @@ async function pollForDeviceToken(
   interval: number,
   expiresIn: number,
 ): Promise<AuthenticatedConfig> {
-  const startTime = Date.now();
-  const expirationTime = startTime + expiresIn * 1000;
-  let currentInterval = interval;
-
-  while (Date.now() < expirationTime) {
-    try {
-      const params = new URLSearchParams({
-        grant_type: "urn:ietf:params:oauth:grant-type:device_code",
-        device_code: deviceCode,
-        client_id: env.workOsClientId,
-      });
-
-      const headers: Record<string, string> = {
-        "Content-Type": "application/x-www-form-urlencoded",
-      };
-
-      // Poll WorkOS User Management token endpoint
-      const response = await fetch(
-        "https://api.workos.com/user_management/authenticate",
-        {
-          method: "POST",
-          headers,
-          body: params,
-        },
-      );
-
-      if (response.ok) {
-        const data = await response.json();
-        const { access_token, refresh_token, user } = data;
-
-        // Calculate token expiration (assuming 1 hour validity)
-        const tokenExpiresAt = Date.now() + 60 * 60 * 1000;
-
-        const authConfig: AuthenticatedConfig = {
-          userId: user.id,
-          userEmail: user.email,
-          accessToken: access_token,
-          refreshToken: refresh_token,
-          expiresAt: tokenExpiresAt,
-          organizationId: undefined, // undefined triggers auto-selection, null means personal org selected
-        };
-
-        // Save the config
-        saveAuthConfig(authConfig);
-
-        return authConfig;
-      } else {
-        // Handle HTTP error responses
-        const errorData = await response.json().catch(() => ({}));
-        const errorCode = errorData.error;
-
-        // Log response details for debugging
-        if (response.status === 401) {
-          throw new Error(
-            "Oops! We had trouble authenticating. Please try again and reach out if the error persists.",
-          );
-        }
-
-        if (errorCode === "authorization_pending") {
-          // Continue polling
-          await new Promise((resolve) =>
-            setTimeout(resolve, currentInterval * 1000),
-          );
-          continue;
-        } else if (errorCode === "slow_down") {
-          // Increase polling interval
-          currentInterval += 5;
-          await new Promise((resolve) =>
-            setTimeout(resolve, currentInterval * 1000),
-          );
-          continue;
-        } else if (errorCode === "access_denied") {
-          throw new Error("User denied access");
-        } else if (errorCode === "expired_token") {
-          throw new Error("Device code has expired");
-        } else {
-          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
-      }
-    } catch (error: any) {
-      console.error(chalk.red("Token polling error:"), error.message || error);
-      throw error;
-    }
-  }
-
-  throw new Error("Device authorization timeout");
+  void deviceCode;
+  void interval;
+  void expiresIn;
+  throw new Error("Browser sign-in is disabled in this internal-only build.");
 }
 
 /**
@@ -466,6 +355,10 @@ async function refreshToken(
  * Authenticates using the WorkOS device flow
  */
 export async function login(): Promise<AuthConfig> {
+  throw new Error(
+    "Login through external identity services is disabled in this internal-only build. Use your internal API token and internal control-plane endpoint.",
+  );
+
   // If CONTINUE_API_KEY environment variable exists, use that instead
   if (process.env.CONTINUE_API_KEY) {
     console.info(

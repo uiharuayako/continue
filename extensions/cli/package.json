@@ -38,12 +38,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/continuedev/continue.git"
+    "url": "http://127.0.0.1:3000/source.git"
   },
   "bugs": {
-    "url": "https://github.com/continuedev/continue/issues"
+    "url": "http://127.0.0.1:3000/source/issues"
   },
-  "homepage": "https://continue.dev",
+  "homepage": "http://127.0.0.1:3000",
   "dependencies": {
     "@sentry/profiling-node": "^9.47.1",
     "fdir": "^6.4.2",

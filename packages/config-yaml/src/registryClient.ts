@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { assertUrlAllowed } from "@continuedev/fetch";
 import { Registry } from "./interfaces/index.js";
 import { FullSlug, PackageIdentifier } from "./interfaces/slugs.js";
 
@@ -16,7 +17,7 @@ export class RegistryClient implements Registry {
 
   constructor(options: RegistryClientOptions = {}) {
     this.accessToken = options.accessToken;
-    this.apiBase = options.apiBase ?? "https://api.continue.dev/";
+    this.apiBase = options.apiBase ?? "http://127.0.0.1:8080/";
     this.rootPath = options.rootPath;
     if (!this.apiBase.endsWith("/")) {
       this.apiBase += "/";
@@ -56,8 +57,11 @@ export class RegistryClient implements Registry {
   }
 
   private async getContentFromSlug(fullSlug: FullSlug): Promise<string> {
+    const url =
+      `${this.apiBase}registry/v1/${fullSlug.ownerSlug}/${fullSlug.packageSlug}/${fullSlug.versionSlug}`;
+    assertUrlAllowed(url, "registry request");
     const response = await fetch(
-      `${this.apiBase}registry/v1/${fullSlug.ownerSlug}/${fullSlug.packageSlug}/${fullSlug.versionSlug}`,
+      url,
       {
         headers: {
           ...(this.accessToken

@@ -10,7 +10,7 @@ class Deepseek extends OpenAI {
   protected supportsReasoningDetailsField = false;
   protected supportsReasoningContentField = true;
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.deepseek.com/",
+    apiBase: "http://127.0.0.1:8080/v1/",
     model: "deepseek-coder",
     promptTemplates: {
       edit: osModelsEditPrompt,

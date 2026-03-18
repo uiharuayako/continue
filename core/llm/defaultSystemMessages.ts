@@ -1,5 +1,5 @@
 export const DEFAULT_SYSTEM_MESSAGES_URL =
-  "https://github.com/continuedev/continue/blob/main/core/llm/defaultSystemMessages.ts";
+  "http://127.0.0.1:3000/source/blob/main/core/llm/defaultSystemMessages.ts";
 
 export const CODEBLOCK_FORMATTING_INSTRUCTIONS = `\
   Always include the language and file name in the info string when you write code blocks.

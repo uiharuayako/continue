@@ -1,4 +1,5 @@
 /* eslint-disable max-classes-per-file */
+import { assertUrlAllowed } from "@continuedev/fetch";
 import { getAccessToken, loadAuthConfig } from "../auth/workos.js";
 import { env } from "../env.js";
 
@@ -94,6 +95,7 @@ export async function makeAuthenticatedRequest<T = any>(
   try {
     // Make the request
     const url = new URL(endpoint, env.apiBase);
+    assertUrlAllowed(url, "cli api request");
     logger.debug(`Making ${method} request to: ${url.toString()}`);
 
     const response = await fetch(url, requestOptions);

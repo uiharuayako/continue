@@ -1,4 +1,5 @@
 import Handlebars from "handlebars";
+import { isEnterpriseModeEnabled } from "@continuedev/fetch";
 import {
   BaseCompletionOptions,
   IdeSettings,
@@ -139,6 +140,12 @@ export async function llmFromDescription(
   llmLogger: ILLMLogger,
   completionOptions?: BaseCompletionOptions,
 ): Promise<BaseLLM | undefined> {
+  if (isEnterpriseModeEnabled() && desc.provider !== "openai") {
+    throw new Error(
+      `[internal-only] Only the openai provider is enabled. Received: ${desc.provider}.`,
+    );
+  }
+
   const cls = LLMClasses.find((llm) => llm.providerName === desc.provider);
 
   if (!cls) {
@@ -197,6 +204,12 @@ export function llmFromProviderAndOptions(
   providerName: string,
   llmOptions: LLMOptions,
 ): ILLM {
+  if (isEnterpriseModeEnabled() && providerName !== "openai") {
+    throw new Error(
+      `[internal-only] Only the openai provider is enabled. Received: ${providerName}.`,
+    );
+  }
+
   const cls = LLMClasses.find((llm) => llm.providerName === providerName);
 
   if (!cls) {

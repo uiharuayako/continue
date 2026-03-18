@@ -45,7 +45,7 @@ class GitCommitContextProvider extends BaseContextProvider {
   };
 
   get deprecationMessage() {
-    return "The git commits context provider is now deprecated and may be removed in a later version. Please consider using the Git MCP (https://continue.dev/docker/mcp-git) instead.";
+    return "The git commits context provider is now deprecated and may be removed in a later version. Please consider using the Git MCP (http://127.0.0.1:3000/docker/mcp-git) instead.";
   }
 
   async getContextItems(

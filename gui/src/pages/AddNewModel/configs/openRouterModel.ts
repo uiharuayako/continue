@@ -13,7 +13,6 @@ function convertOpenRouterModelToPackage(model: OpenRouterModel): ModelPackage {
   return {
     title: model.name,
     description: model.description,
-    refUrl: `https://openrouter.ai/models/${model.id}`,
     params: {
       title: model.name,
       model: model.id,
@@ -21,35 +20,13 @@ function convertOpenRouterModelToPackage(model: OpenRouterModel): ModelPackage {
     },
     isOpenSource: !!model.hugging_face_id,
     tags: [ModelProviderTags.RequiresApiKey],
-    providerOptions: ["openrouter"],
-    icon: "openrouter.png",
+    providerOptions: ["openai"],
+    icon: "openai.png",
   };
 }
 
 async function fetchOpenRouterModelsFromAPI(): Promise<OpenRouterModel[]> {
-  const OPENROUTER_API_URL = "https://openrouter.ai/api/v1/models";
-
-  try {
-    const response = await fetch(OPENROUTER_API_URL);
-
-    if (!response.ok) {
-      throw new Error(
-        `Failed to fetch OpenRouter models: ${response.status} ${response.statusText}`,
-      );
-    }
-
-    const data = await response.json();
-
-    if (!data.data || !Array.isArray(data.data)) {
-      console.warn("Invalid OpenRouter models data structure from API");
-      return [];
-    }
-
-    return data.data;
-  } catch (error) {
-    console.error("Error fetching OpenRouter models from API:", error);
-    return [];
-  }
+  return [];
 }
 
 export async function getOpenRouterModelsList(): Promise<ModelPackage[]> {

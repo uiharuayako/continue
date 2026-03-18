@@ -126,8 +126,6 @@ export abstract class BaseLLM implements ILLM {
   supportsCompletions(): boolean {
     if (["openai", "azure"].includes(this.providerName)) {
       if (
-        this.apiBase?.includes("api.groq.com") ||
-        this.apiBase?.includes("api.mistral.ai") ||
         this.apiBase?.includes(":1337") ||
         this.apiBase?.includes("integrate.api.nvidia.com") ||
         this._llmOptions.useLegacyCompletionsEndpoint?.valueOf() === false
@@ -441,23 +439,13 @@ export abstract class BaseLLM implements ILLM {
         text =
           "This may mean that you forgot to add '/v1' to the end of your 'apiBase' in config.json.";
       }
-    } else if (resp.status === 404 && resp.url.includes("api.openai.com")) {
+    } else if (resp.status === 404 && resp.url.includes("/v1")) {
       text =
-        "You may need to add pre-paid credits before using the OpenAI API.";
-    } else if (
-      resp.status === 401 &&
-      (resp.url.includes("api.mistral.ai") ||
-        resp.url.includes("codestral.mistral.ai"))
-    ) {
-      if (resp.url.includes("codestral.mistral.ai")) {
-        return new Error(
-          "You are using a Mistral API key, which is not compatible with the Codestral API. Please either obtain a Codestral API key, or use the Mistral API by setting 'apiBase' to 'https://api.mistral.ai/v1' in config.json.",
-        );
-      } else {
-        return new Error(
-          "You are using a Codestral API key, which is not compatible with the Mistral API. Please either obtain a Mistral API key, or use the the Codestral API by setting 'apiBase' to 'https://codestral.mistral.ai/v1' in config.json.",
-        );
-      }
+        "The configured internal OpenAI-compatible endpoint rejected the request. Verify the deployed model name and route.";
+    } else if (resp.status === 401) {
+      return new Error(
+        "Authentication failed against the internal model service. Verify the configured API token and internal endpoint.",
+      );
     }
     return new Error(
       `HTTP ${resp.status} ${resp.statusText} from ${resp.url}\n\n${text}`,
@@ -996,7 +984,7 @@ export abstract class BaseLLM implements ILLM {
   ): CompletionOptions {
     // As of 01/14/25 streaming is currently not available with o1
     // See these threads:
-    // - https://github.com/continuedev/continue/issues/3698
+    // - http://127.0.0.1:3000/source/issues/3698
     // - https://community.openai.com/t/streaming-support-for-o1-o1-2024-12-17-resulting-in-400-unsupported-value/1085043
     if (completionOptions.model === "o1") {
       completionOptions.stream = false;

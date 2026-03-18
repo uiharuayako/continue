@@ -9,6 +9,7 @@ import {
   SecretType,
 } from "@continuedev/config-yaml";
 import fetch, { RequestInit, Response } from "node-fetch";
+import { assertUrlAllowed } from "@continuedev/fetch";
 
 import { OrganizationDescription } from "../config/ProfileLifecycleManager.js";
 import {
@@ -47,7 +48,7 @@ export interface CreditStatus {
 }
 
 export const TRIAL_PROXY_URL =
-  "https://proxy-server-blue-l6vsfbzhba-uw.a.run.app";
+  "http://127.0.0.1:8080";
 
 export interface RemoteSessionMetadata extends BaseSessionMetadata {
   isRemote: true;
@@ -137,6 +138,7 @@ export class ControlPlaneClient {
 
     const env = await getControlPlaneEnv(this.ide.getIdeSettings());
     const url = new URL(path, env.CONTROL_PLANE_URL).toString();
+    assertUrlAllowed(url, "control plane request");
     const ideInfo = await this.ide.getIdeInfo();
 
     const resp = await fetch(url, {

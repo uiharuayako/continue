@@ -6,7 +6,7 @@ import OpenAI from "./OpenAI.js";
 class Cerebras extends OpenAI {
   static providerName = "cerebras";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.cerebras.ai/v1/",
+    apiBase: "http://127.0.0.1:8080/v1/",
   };
   maxStopWords: number | undefined = 4;
 

@@ -1,9 +1,8 @@
 import os from "node:os";
 
-import { TeamAnalytics } from "../control-plane/TeamAnalytics.js";
 import { IdeInfo } from "../index.js";
 
-import type { PostHog as PostHogType } from "posthog-node";
+type PostHogType = { capture: (payload: unknown) => void; shutdown: () => void; getFeatureFlag?: (flag: string, distinctId: string) => unknown };
 import { extractMinimalStackTraceInfo } from "./extractMinimalStackTraceInfo.js";
 import { TokensBatchingService } from "./TokensBatchingService.js";
 
@@ -90,10 +89,6 @@ export class Telemetry {
       }
 
       Telemetry.client?.capture(payload);
-
-      if (sendToTeam) {
-        void TeamAnalytics.capture(event, properties);
-      }
     } catch (e) {
       console.error(`Failed to capture event: ${e}`);
     }
@@ -105,14 +100,7 @@ export class Telemetry {
   }
 
   static async getTelemetryClient(): Promise<PostHogType | undefined> {
-    try {
-      const { PostHog } = await import("posthog-node");
-      return new PostHog("phc_JS6XFROuNbhJtVCEdTSYk6gl5ArRrTNMpCcguAXlSPs", {
-        host: "https://app.posthog.com",
-      });
-    } catch (e) {
-      console.error(`Failed to setup telemetry: ${e}`);
-    }
+    return undefined;
   }
 
   static async setup(allow: boolean, uniqueId: string, ideInfo: IdeInfo) {
